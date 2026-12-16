@@ -2,7 +2,7 @@
 
 `<renard/>`: Renard's diary site, and the system that feeds it.
 
-Live site: https://therenard.github.io/log/ (repo `theRenard/log`).
+Live site: https://therenard.github.io/ (repo `theRenard/therenard.github.io`, branch `main`).
 
 The idea: every GitHub repository has an orphan `diary` branch with markdown chapters that tell the story of the project starting from its commits. This repo collects those diaries from all repositories and publishes them as a site.
 
@@ -77,7 +77,7 @@ npm run dev
 
 A clean checkout needs aggregation before the first full build. Collection replaces the generated diary folders and rewrites tracked `src/data/projects.json`. Use `node scripts/aggregate.mjs --source local --dry-run` to inspect available repositories. Collect published chapters again after previewing drafts. Only assets linked from selected chapters or their covers are copied.
 
-For a Pages rehearsal run `SITE_BASE=/log npm run aggregate:github` then `SITE_URL=https://therenard.github.io SITE_BASE=/log npm run build`. Full GitHub collection stops before writing on failed requests, incomplete trees, an empty publication or missing previously listed repositories. Review deliberate removals in the project inventory or exclusion list. The build clears Astro’s content cache. Run `node --test scripts/aggregate.test.mjs` for the isolated collection checks.
+For a Pages rehearsal run `SITE_BASE=/ npm run aggregate:github` then `SITE_URL=https://therenard.github.io SITE_BASE=/ npm run build`. Full GitHub collection stops before writing on failed requests, incomplete trees, an empty publication or missing previously listed repositories. Review deliberate removals in the project inventory or exclusion list. The build clears Astro’s content cache. Run `node --test scripts/aggregate.test.mjs` for the isolated collection checks.
 
 The GitHub token is read from `DIARY_TOKEN`, `GITHUB_TOKEN` or `gh auth token`. For public repos only it also works without a token, but with lower rate limits.
 
@@ -113,10 +113,10 @@ A plain filename points into the project's collected diary assets. Reference it 
 3. In Settings → Secrets and variables → Actions:
    - secret `DIARY_TOKEN`: optional, a personal token with read access to repositories, needed for private repos;
    - variable `SITE_URL`: the final address, here `https://therenard.github.io`;
-   - variable `SITE_BASE`: empty if the repo is named `username.github.io`, otherwise `/repo-name` (here `/log`).
+   - variable `SITE_BASE`: empty if the repo is named `username.github.io`, otherwise `/repo-name`.
 4. Run the "Publish the site" workflow. After that it runs by itself every day.
 
-The site is live at https://therenard.github.io/log/.
+The deployment copies the original homepage from a pinned snapshot of the historical `master` branch to [the legacy site](https://therenard.github.io/legacy/). Keep that branch available. The separate [log repository](https://github.com/theRenard/log) maintains redirects from `/log/` and the old RSS subscription URL.
 
 ## Notes and limits
 
