@@ -38,6 +38,14 @@ jobs:
           SITE_URL: ${{ vars.SITE_URL }}
           SITE_BASE: ${{ vars.SITE_BASE }}
         run: npm run build
+      - name: Preserve the original homepage under /legacy/
+        run: |
+          git fetch --depth=1 origin 724644875a98b3925fd6f624c4e92c691c44602c
+          mkdir dist/legacy
+          git archive FETCH_HEAD:docs | tar -x -C dist/legacy
+          # The original SVG blur filter was missing from the archive.
+          sed -i -e 's|url("/|url("/legacy/|g' -e 's|url(/images/blur.svg#blur)|blur(4px)|' dist/legacy/styles/main.css
+          test -s dist/legacy/index.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
