@@ -199,12 +199,11 @@ const charts = [
       ))}
       {section.years.map(year => (
         <Fragment>
-          {section.label !== year && <div class="row"><h3 class="col project-year mono" id={`year-${year}`}>{year}</h3></div>}
-      {groups.get(year)!.map(([, name, note, stack]) => {
+      {groups.get(year)!.map(([, name, note, stack], index) => {
         const slides = galleries.get(name);
         return (
           <div class="row">
-            <article class="col body">
+            <article class="col body" id={section.label !== year && index === 0 ? `year-${year}` : undefined}>
               <h3>{name}</h3>
               {note && <p>{note}</p>}
               {stack && <small class="mono">{stack}</small>}
@@ -219,7 +218,7 @@ const charts = [
         );
       })}
       {archiveFiles[year] && (
-        <div class="row"><div class="col pending">
+        <div class="row"><div class="col pending" id={section.label !== year && groups.get(year)!.length === 0 ? `year-${year}` : undefined}>
           <h3 class="mono">Archive finds · to verify</h3>
           <ul>{archiveFiles[year].map(name => (
             <li>
@@ -278,7 +277,6 @@ const charts = [
   .job-meta span:first-child { color:var(--acc); }
   .job-main { display:grid; gap:10px; }
   .job-main h3 span { color:var(--mut); font-size:14px; font-weight:400; margin-left:8px; }
-  h3.project-year { padding:12px 32px; font-size:13px; font-weight:500; color:var(--mut); }
   .pending { padding:24px 32px; }
   .pending h3 { font-size:13px; font-weight:400; color:var(--mut); }
   .pending ul { list-style:none; padding:0; margin:16px 0 0; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap:12px 20px; overflow-wrap:anywhere; }
@@ -328,7 +326,6 @@ const charts = [
   .eyebrow, a { color:var(--acc); font-size:14px; }
   @media(max-width:820px) {
     .yr { padding:16px 20px; }
-    h3.project-year { padding:12px 20px; }
     .body, .pending { padding:24px 20px; }
     .employment { grid-template-columns:1fr; gap:10px; padding:20px; }
     .job-meta { flex-direction:row; justify-content:space-between; flex-wrap:wrap; }

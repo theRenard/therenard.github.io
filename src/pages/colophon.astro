@@ -1,21 +1,139 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Strip from '../components/Strip.astro';
+
+const fonts = [
+  { name: 'Space Grotesk', role: 'Headings', family: "'Space Grotesk', sans-serif", weights: '500 · 600 · 700', maker: 'Florian Karsten', href: 'https://floriankarsten.github.io/space-grotesk/', sample: 'Mostly working.', kind: 'display' },
+  { name: 'Instrument Sans', role: 'Body text', family: "'Instrument Sans', sans-serif", weights: '400 · 500 · 600 · 700', maker: 'Instrument', href: 'https://github.com/Instrument/instrument-sans', sample: 'A few notes on the things I build, and the things I learn along the way.', kind: 'reading' },
+  { name: 'Geist Mono', role: 'Code & metadata', family: "'Geist Mono', monospace", weights: '400 · 500 · 600', maker: 'Vercel', href: 'https://vercel.com/font', sample: 'fn main() {\n    println!("Hello!");\n}', kind: 'code' },
+  { name: 'IBM Plex Mono', role: 'Technical details', family: "'IBM Plex Mono', monospace", weights: '400 · 500', maker: 'IBM', href: 'https://www.ibm.com/plex/', sample: 'ART // TERRAIN.GRID\nHEIGHT FIELD · 53 × 45\n01  02  03  04  05', kind: 'details' },
+];
+const stack = [
+  { name: 'Astro', label: 'Static site', href: 'https://astro.build/' },
+  { name: 'TypeScript', label: 'Code', href: 'https://www.typescriptlang.org/' },
+  { name: 'Markdown', label: 'Writing', href: 'https://daringfireball.net/projects/markdown/' },
+  { name: 'GitHub Pages', label: 'Hosting', href: 'https://pages.github.com/' },
+];
+const swatches = [
+  { name: 'Background', variable: '--bg' },
+  { name: 'Text', variable: '--fg' },
+  { name: 'Muted', variable: '--mut' },
+  { name: 'Accent', variable: '--acc' },
+  { name: 'Signal', variable: '--neon' },
+  { name: 'Grid', variable: '--grid' },
+];
 ---
-<Layout title="Colophon" description="How this notebook is built and styled.">
-  <div class="row"><div class="col" style="padding:64px 32px">
-    <span class="eyebrow">// about the notebook</span><h1>Colophon</h1>
-    <p>A few notes on the machinery behind this site.</p>
+<Layout title="Colophon" description="Type, visual language and the machinery behind renard/log.">
+  <div class="row"><div class="col intro">
+    <span class="eyebrow">// about the notebook</span>
+    <h1>Colophon</h1>
+    <p>A few notes on the typography, graphics and code that hold this notebook together.</p>
+    <span class="pl l" aria-hidden="true">+</span><span class="pl r" aria-hidden="true">+</span>
   </div></div>
   <Strip />
-  <div class="row"><article class="col prose" style="padding:32px">
-    <h2>Stack</h2>
-    <p>Astro, TypeScript, Markdown, CSS and small browser scripts. GitHub Pages serves the static output. The project diaries are collected from their repositories during the build.</p>
-    <h2>Type</h2>
-    <p>Space Grotesk for headings, Instrument Sans for reading, Geist Mono for code and metadata, and IBM Plex Mono for the smaller technical details.</p>
-    <h2>Graphics</h2>
-    <p>Fine grid lines, registration marks and hatched separators hold the pages together. The homepage terrain is drawn in Canvas and the project covers use a reduced blue palette or a halftone treatment for photographs.</p>
-    <h2>Motion</h2>
-    <p>Page transitions use the View Transition API where supported. The graphics respect the operating system’s reduced motion setting. The site has both light and dark themes.</p>
-  </article></div>
+  <section aria-labelledby="type-heading">
+    <div class="row"><div class="col sechead"><h2 id="type-heading">Typography</h2><span>four families · one notebook</span></div></div>
+    <div class="row"><div class="col specimens">
+      {fonts.map(font => (
+        <article class="specimen" style={`--specimen-font:${font.family}`}>
+          <div class="specimen-meta mono"><span>{font.role}</span><span>{font.weights}</span></div>
+          <div class:list={['sample', font.kind]}>{font.sample}</div>
+          <div class="alphabet" aria-hidden="true">Aa Bb Cc Dd Ee Ff Gg 0123456789</div>
+          <div class="font-credit">
+            <h3>{font.name}</h3>
+            <a class="mono" href={font.href}>{font.maker} ↗</a>
+          </div>
+        </article>
+      ))}
+    </div></div>
+  </section>
+  <Strip />
+  <section aria-labelledby="palette-heading">
+    <div class="row"><div class="col sechead"><h2 id="palette-heading">Colour & graphics</h2><span>live theme palette</span></div></div>
+    <div class="row"><div class="col palette">
+      {swatches.map(swatch => (
+        <div class="swatch">
+          <div class="swatch-colour" style={`background:var(${swatch.variable})`}></div>
+          <span>{swatch.name}</span>
+          <code>{swatch.variable}</code>
+        </div>
+      ))}
+    </div></div>
+    <div class="row"><div class="col notes">
+      <div>
+        <h3>Grid & marks</h3>
+        <p>Fine rules, registration marks and hatched separators give the pages their structure. The main column is 1,040 pixels wide.</p>
+      </div>
+      <div>
+        <h3>Generative graphics</h3>
+        <p>The homepage terrain is drawn in Canvas. Project covers use a reduced blue palette, with halftone reserved for photographs.</p>
+      </div>
+    </div></div>
+  </section>
+  <Strip />
+  <section aria-labelledby="stack-heading">
+    <div class="row"><div class="col sechead"><h2 id="stack-heading">Stack</h2><span>how the notebook runs</span></div></div>
+    <div class="row"><div class="col stack">
+      {stack.map(item => (
+        <a href={item.href} class="stack-item">
+          <span class="mono">{item.label}</span>
+          <strong>{item.name} ↗</strong>
+        </a>
+      ))}
+    </div></div>
+    <div class="row"><div class="col notes">
+      <div>
+        <h3>Build & source</h3>
+        <p>The project diaries are collected from their repositories during the build. CSS and small browser scripts handle the presentation.</p>
+        <a class="mono" href="https://github.com/theRenard/therenard.github.io">Website source ↗</a>
+      </div>
+      <div>
+        <h3>Motion</h3>
+        <p>Page transitions use the <a href="https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API">View Transition API</a> where available. The graphics respect reduced motion, and the site includes light and dark themes.</p>
+      </div>
+    </div></div>
+  </section>
 </Layout>
+<style>
+  .intro { padding:72px 32px 64px; display:grid; gap:18px; }
+  .intro h1 { margin:0; font-size:clamp(42px,6vw,64px); line-height:1; letter-spacing:-.04em; }
+  .intro p { margin:0; max-width:620px; font-size:20px; line-height:1.55; color:var(--mut); }
+  .specimens { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1px; background:var(--line); }
+  .specimen { background:var(--bg); padding:28px 32px; min-width:0; display:grid; grid-template-rows:auto minmax(124px,1fr) auto auto; gap:20px; }
+  .specimen-meta { color:var(--mut); font-size:12px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; }
+  .specimen-meta span:first-child { color:var(--acc); }
+  .sample { display:flex; align-items:center; font-family:var(--specimen-font); white-space:pre-wrap; overflow-wrap:anywhere; }
+  .sample.display { font-size:clamp(36px,4.6vw,58px); font-weight:600; line-height:1.04; letter-spacing:-.04em; }
+  .sample.reading { font-size:24px; font-weight:400; line-height:1.55; }
+  .sample.code { font-size:19px; line-height:1.65; }
+  .sample.details { font-size:15px; line-height:1.8; letter-spacing:.04em; }
+  .alphabet { font:400 16px/1.5 var(--specimen-font); color:var(--mut); overflow-wrap:anywhere; padding-top:14px; border-top:1px solid var(--line); }
+  .font-credit { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+  .font-credit h3 { margin:0; font-size:22px; font-weight:600; }
+  .font-credit a, .notes .mono { font-size:13px; }
+  .palette { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); }
+  .swatch { display:grid; gap:6px; padding:16px; min-width:0; border-right:1px solid var(--line); }
+  .swatch:last-child { border-right:0; }
+  .swatch-colour { height:64px; border:1px solid var(--bd2); margin-bottom:6px; }
+  .swatch span { font-size:14px; }
+  .swatch code { font-size:12px; color:var(--mut); overflow-wrap:anywhere; }
+  .notes, .stack { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1px; background:var(--line); }
+  .notes > div, .stack-item { padding:28px 32px; background:var(--bg); min-width:0; }
+  .notes h3 { font-size:21px; margin:0 0 12px; }
+  .notes p { font-size:17px; line-height:1.65; color:var(--mut); margin:0 0 12px; }
+  .stack { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .stack-item { display:grid; gap:10px; }
+  .stack-item:hover { background:var(--hover); }
+  .stack-item span { font-size:12px; color:var(--mut); }
+  .stack-item strong { font-size:20px; font-weight:500; overflow-wrap:anywhere; }
+  @media(max-width:700px) {
+    .intro { padding:48px 24px; }
+    .specimens, .notes { grid-template-columns:1fr; }
+    .specimen, .notes > div, .stack-item { padding:24px; }
+    .specimen { grid-template-rows:auto minmax(108px,1fr) auto auto; }
+    .palette { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    .swatch:nth-child(-n+3) { border-bottom:1px solid var(--line); }
+    .swatch:nth-child(3n) { border-right:0; }
+    .stack { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  }
+</style>
