@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import ArticleBody from '../../components/ArticleBody.astro';
 import Strip from '../../components/Strip.astro';
+import RelatedEntries from '../../components/RelatedEntries.astro';
 import { url, fmtDate } from '../../lib/diary';
 
 export async function getStaticPaths() {
@@ -41,4 +42,5 @@ const d = post.data;
       <span class="pl l" aria-hidden="true">+</span><span class="pl r" aria-hidden="true">+</span>
     </div>
   </div>
+  <RelatedEntries entry={post} />
 </Layout>

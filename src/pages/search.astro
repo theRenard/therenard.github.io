@@ -1,0 +1,78 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Strip from '../components/Strip.astro';
+import { getWriting, getProjects, entryUrl, writingTopics, url } from '../lib/diary';
+import tools from '../data/tools.json';
+
+const records = [
+  ...(await getWriting()).map(entry => ({
+    title: entry.data.title, summary: entry.data.summary ?? '', href: entryUrl(entry),
+    type: entry.collection === 'learn' ? 'Learn' : 'Chapter',
+    tags: writingTopics(entry), search: [entry.data.repo ?? '', entry.body ?? ''].join(' '),
+  })),
+  ...getProjects().map(project => ({
+    title: project.title, summary: project.summary, href: url(`projects/${project.repo}/`),
+    type: 'Project', tags: project.stack, search: project.repo,
+  })),
+  ...tools.map(tool => ({
+    title: tool.title, summary: tool.summary, href: url(`tools/${tool.slug}/`),
+    type: 'Tool', tags: tool.stack, search: tool.repo,
+  })),
+];
+---
+<Layout title="Search" description="Find projects, tools and writing in the notebook.">
+  <div class="row"><div class="col intro">
+    <span class="eyebrow">// local index</span>
+    <h1>Search</h1>
+    <p>Find a project, article, tool or technology.</p>
+    <label for="query" class="mono">Search the notebook</label>
+    <input id="query" type="search" placeholder="Rust, PICO-8, MQTT…" autocomplete="off" />
+    <p id="result-count" class="mono" role="status">{records.length} results</p>
+  </div></div>
+  <Strip />
+  <div id="search-results">
+    {records.map(record => (
+      <div class="row" data-result data-tags={JSON.stringify(record.tags)} data-search={[record.title, record.summary, record.type, ...record.tags, record.search].join(' ').toLowerCase()}>
+        <a class="col result" href={record.href}>
+          <div class="tag mono">{record.type} · {record.tags.join(' · ')}</div>
+          <h2>{record.title}</h2>
+          {record.summary && <p>{record.summary}</p>}
+        </a>
+      </div>
+    ))}
+  </div>
+  <div class="row" id="no-results" hidden><div class="col empty">No matching entries. Try a different search.</div></div>
+</Layout>
+<script>
+  const field = document.querySelector<HTMLInputElement>('#query')!;
+  const rows = [...document.querySelectorAll<HTMLElement>('[data-result]')];
+  const status = document.querySelector('#result-count')!;
+  const empty = document.querySelector<HTMLElement>('#no-results')!;
+  const params = new URLSearchParams(location.search);
+  field.value = params.get('q') ?? params.get('tag') ?? '';
+  let exactTag = params.get('tag');
+  function filter() {
+    const words = field.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    let count = 0;
+    for (const row of rows) {
+      const match = exactTag !== null
+        ? (JSON.parse(row.dataset.tags!) as string[]).some(tag => tag.toLowerCase() === exactTag!.toLowerCase())
+        : words.every(word => row.dataset.search!.includes(word));
+      row.hidden = !match;
+      if (match) count++;
+    }
+    status.textContent = `${count} ${count === 1 ? 'result' : 'results'}`;
+    empty.hidden = count !== 0;
+  }
+  field.addEventListener('input', () => { exactTag = null; filter(); });
+  filter();
+</script>
+<style>
+  .intro { padding:56px 32px 32px; display:grid; gap:16px; }
+  h1 { font-size:clamp(40px,6vw,56px); margin:0; }
+  input { font:inherit; font-size:18px; width:100%; min-width:0; box-sizing:border-box; padding:16px; border:1px solid var(--bd2); color:var(--fg); background:var(--bg); }
+  .result { display:grid; gap:8px; padding:24px 32px; color:var(--fg); overflow-wrap:anywhere; }
+  .result:hover { background:var(--hover); color:var(--fg); }
+  h2 { font-size:20px; margin:0; }
+  p { color:var(--mut); margin:0; line-height:1.55; }
+</style>

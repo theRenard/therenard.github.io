@@ -1,0 +1,21 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Strip from '../components/Strip.astro';
+---
+<Layout title="Colophon" description="How this notebook is built and styled.">
+  <div class="row"><div class="col" style="padding:64px 32px">
+    <span class="eyebrow">// about the notebook</span><h1>Colophon</h1>
+    <p>A few notes on the machinery behind this site.</p>
+  </div></div>
+  <Strip />
+  <div class="row"><article class="col prose" style="padding:32px">
+    <h2>Stack</h2>
+    <p>Astro, TypeScript, Markdown, CSS and small browser scripts. GitHub Pages serves the static output. The project diaries are collected from their repositories during the build.</p>
+    <h2>Type</h2>
+    <p>Space Grotesk for headings, Instrument Sans for reading, Geist Mono for code and metadata, and IBM Plex Mono for the smaller technical details.</p>
+    <h2>Graphics</h2>
+    <p>Fine grid lines, registration marks and hatched separators hold the pages together. The homepage terrain is drawn in Canvas and the project covers use a reduced blue palette or a halftone treatment for photographs.</p>
+    <h2>Motion</h2>
+    <p>Page transitions use the View Transition API where supported. The graphics respect the operating system’s reduced motion setting. The site has both light and dark themes.</p>
+  </article></div>
+</Layout>

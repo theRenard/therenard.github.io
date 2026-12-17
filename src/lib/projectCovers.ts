@@ -20,7 +20,8 @@ export const covers: Record<string, [file: string, alt: string, kind?: 'photo' |
   '2D_Platformer': ['projects/platformer-map.png', 'Detail of the Tiled level map with trees and stepped platforms', 'pixel'],
   // Original public/index.html demo at 1418e98.
   'Yummi-loader': ['projects/yummi-loader.png', 'Yummi-loader heading on the original demo page'],
-  'Yummi-Cal': ['gummibear-lab-logo.png', 'Gummibear Lab bear logo'],
+  // Original datepicker demo from theRenard/Yummi-Cal at e05aeda.
+  'Yummi-Cal': ['projects/yummical-demo.png', 'Yummical responsive datepicker demo with a monthly calendar and instructions'],
   'node-red-led-control': ['led-matrix-icon.png', 'LED matrix icon from the Node-RED palette'],
 };
 

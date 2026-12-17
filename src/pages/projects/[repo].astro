@@ -3,6 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import Strip from '../../components/Strip.astro';
 import ProjectDemo from '../../components/ProjectDemo.astro';
 import { existsSync } from 'node:fs';
+import { projectGallery } from '../../lib/projectGalleries';
 import ProjectCover from '../../components/ProjectCover.astro';
 import EntryRow from '../../components/EntryRow.astro';
 import { getChapters, getProjects, url } from '../../lib/diary';
@@ -12,6 +13,7 @@ export function getStaticPaths() {
 }
 
 const { project } = Astro.props;
+const slides = projectGallery(project.repo);
 const entries = (await getChapters()).get(project.repo) ?? [];
 
 const demos: Record<string, [string, string]> = {
@@ -46,10 +48,18 @@ const file = demo && `diary/${project.repo}/assets/${demo[0]}`;
           <h1 style="margin:0;font-size:clamp(36px, 8vw, 56px);line-height:1.06;font-weight:600;letter-spacing:-0.035em;max-width:820px;text-wrap:balance">{project.title}</h1>
           {project.summary && <p style="margin:0;font-size:21px;line-height:1.55;color:var(--mut);max-width:680px;text-wrap:pretty">{project.summary}</p>}
           {project.intro && <p style="margin:0;font-size:17px;line-height:1.7;max-width:680px;white-space:pre-line">{project.intro}</p>}
+          {slides.length > 0 && (
+            <ProjectDemo href={slides[0].src} label={project.title} slides={slides}>
+              {slides.length === 1 ? 'View project image' : `View project gallery · ${slides.length} images`}
+            </ProjectDemo>
+          )}
           {file && existsSync(`public/${file}`) && (
             file.endsWith('.gif')
               ? <ProjectDemo href={url(file)} label={demo[1]} />
               : <a class="mono demo" href={url(file)}>{demo[1]} ↗</a>
+          )}
+          {project.repo === 'Yummi-loader' && (
+            <a class="mono demo" href={url('play/yummi-loader/index.html')}>Open the preserved demo ↗</a>
           )}
           {project.repo === 'vue-three-playground' && (
             <a class="mono demo" href="https://therenard.github.io/playground/street/">Open the street scene ↗</a>

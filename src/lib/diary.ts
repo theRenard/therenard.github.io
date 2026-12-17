@@ -64,3 +64,14 @@ export function groupByYear(entries: Writing[]): [number, Writing[]][] {
   }
   return [...map.entries()].sort((a, b) => b[0] - a[0]);
 }
+
+/** Subject tags supplemented by the project's known technologies. */
+export function writingTopics(entry: Writing): string[] {
+  const stack = projectsData.find(project => project.repo === entry.data.repo)?.stack ?? [];
+  const labels = new Map<string, string>();
+  for (const tag of [...entry.data.tags, ...stack]) {
+    const key = tag.toLowerCase();
+    if (key !== 'project') labels.set(key, tag);
+  }
+  return [...labels.values()];
+}

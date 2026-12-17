@@ -1,0 +1,25 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Strip from '../components/Strip.astro';
+const bookmarks = [
+  { title: 'The Rust Programming Language', href: 'https://doc.rust-lang.org/book/', text: 'The language’s book, from ownership and borrowing to more advanced topics.', topic: 'Rust' },
+  { title: 'PICO-8 Fantasy Console', href: 'https://www.lexaloffle.com/pico-8.php', text: 'The console, cartridge tools and community resources.', topic: 'PICO-8' },
+  { title: 'Introduction to the A* Algorithm', href: 'https://www.redblobgames.com/pathfinding/a-star/introduction.html', text: 'Interactive explanations of graph search and pathfinding.', topic: 'Algorithms' },
+];
+---
+<Layout title="Bookmarks" description="References related to the projects and learning notes.">
+  <div class="row"><div class="col" style="padding:64px 32px">
+    <span class="eyebrow">// references</span><h1>Bookmarks</h1>
+    <p>References for subjects that come up in this notebook.</p>
+  </div></div>
+  <Strip />
+  <div class="row"><div class="col card-grid" style="--card-width:300px">
+    {bookmarks.map(bookmark => (
+      <a class="cell" href={bookmark.href}>
+        <span class="tag">{bookmark.topic}</span>
+        <h2>{bookmark.title}</h2><p>{bookmark.text}</p>
+        <span class="mono" style="color:var(--acc);font-size:13px">visit reference ↗</span>
+      </a>
+    ))}
+  </div></div>
+</Layout>

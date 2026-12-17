@@ -4,8 +4,10 @@ import Layout from '../layouts/Layout.astro';
 import Strip from './Strip.astro';
 
 import activity from '../data/activity.json';
+import { getProjects, url } from '../lib/diary';
 import { galleries } from '../lib/siteGalleries';
 
+const projectRepos = new Set(getProjects().map(project => project.repo));
 const sites = [
   ['2026', 'A Orixe', 'A walk along 135 km of coast on the way to Santiago de Compostela. The Vue components include a reading progress bar and a language switcher.', 'Vue 3 · TypeScript'],
   ['2022', 'renard.land', 'My old game development blog. I was learning Cocos Creator and writing about it in Markdown.', 'VitePress · Vue'],
@@ -206,6 +208,7 @@ const charts = [
               <h3>{name}</h3>
               {note && <p>{note}</p>}
               {stack && <small class="mono">{stack}</small>}
+              {projectRepos.has(name) && <a class="mono" href={url(`projects/${name}/`)}>Project diary →</a>}
               {slides && (
                 <ProjectDemo href={slides[0].src} label={name} slides={slides}>
                   {slides.length > 1 ? `View gallery · ${slides.length} images` : `View ${slides[0].caption.split(' · ')[0].toLowerCase()}`}

@@ -4,6 +4,7 @@ import Layout from '../layouts/Layout.astro';
 import ProjectCover from '../components/ProjectCover.astro';
 import Strip from '../components/Strip.astro';
 import EntryRow from '../components/EntryRow.astro';
+import Now from '../components/Now.astro';
 import ToolCards from '../components/ToolCards.astro';
 import site from '../data/site.json';
 import { allTags, entryUrl, fmtDate, getProjects, getWriting, url } from '../lib/diary';
@@ -88,6 +89,9 @@ const projects = getProjects().slice(0, 3);
   </div>
   <div class="row"><ToolCards /></div>
 
+  <Strip />
+
+  <Now />
   <Strip />
 
   <div id="learn" class="row">

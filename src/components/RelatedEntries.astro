@@ -1,0 +1,38 @@
+---
+import { getWriting, entryUrl, newestFirst, writingTopics, type Writing } from '../lib/diary';
+import Strip from './Strip.astro';
+
+interface Props {
+  entry: Writing;
+  exclude?: Writing[];
+}
+const { entry, exclude = [] } = Astro.props;
+const excluded = new Set([entry, ...exclude].filter(Boolean).map(entryUrl));
+const tags = new Set(writingTopics(entry).map(tag => tag.toLowerCase()));
+const related = (await getWriting())
+  .filter(candidate => !excluded.has(entryUrl(candidate)))
+  .map(candidate => ({
+    candidate,
+    shared: writingTopics(candidate).filter(tag => tags.has(tag.toLowerCase())),
+    sameRepo: Boolean(entry.data.repo && candidate.data.repo === entry.data.repo),
+  }))
+  .filter(item => item.shared.length || item.sameRepo)
+  .sort((a, b) => Number(a.sameRepo) - Number(b.sameRepo) || b.shared.length - a.shared.length || newestFirst(a.candidate, b.candidate))
+  .slice(0, 3);
+---
+{related.length > 0 && (
+  <section aria-labelledby="related-heading">
+    <Strip />
+    <div class="row"><div class="col sechead"><h2 id="related-heading">Related entries</h2><span>more from the notebook</span></div></div>
+    <div class="row"><div class="col card-grid" style="--card-width:260px">
+      {related.map(({ candidate, shared, sameRepo }) => (
+        <a class="cell" href={entryUrl(candidate)}>
+          <div class="mono tag">{shared.join(' · ') || (sameRepo ? candidate.data.repo : '')}</div>
+          <h3>{candidate.data.title}</h3>
+          {candidate.data.summary && <p>{candidate.data.summary}</p>}
+          <span class="mono" style="font-size:13px;color:var(--acc)">read entry →</span>
+        </a>
+      ))}
+    </div></div>
+  </section>
+)}

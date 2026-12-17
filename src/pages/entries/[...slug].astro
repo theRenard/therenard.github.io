@@ -3,6 +3,7 @@ import { render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import ArticleBody from '../../components/ArticleBody.astro';
 import Strip from '../../components/Strip.astro';
+import RelatedEntries from '../../components/RelatedEntries.astro';
 import { getChapters, entryUrl, fmtDate, url } from '../../lib/diary';
 
 export async function getStaticPaths() {
@@ -90,6 +91,7 @@ const commitBase = d.repoUrl && /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+$/.test
       </div>
     )}
   </nav>
+  <RelatedEntries entry={entry} exclude={[previous, next].filter(Boolean)} />
 </Layout>
 
 <style>

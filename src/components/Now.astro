@@ -1,0 +1,16 @@
+---
+import now from '../data/now.json';
+import { url, fmtDate } from '../lib/diary';
+---
+<section aria-labelledby="now-heading">
+  <div class="row"><div class="col sechead"><h2 id="now-heading">Now</h2><span>updated {fmtDate(new Date(now.updated))}</span></div></div>
+  <div class="row"><div class="col card-grid" style="--card-width:300px">
+    {now.items.map(item => (
+      <a class="cell" href={url(item.href)}>
+        <h3>{item.title}</h3>
+        <p>{item.text}</p>
+        <span class="mono" style="color:var(--acc);font-size:13px">read more →</span>
+      </a>
+    ))}
+  </div></div>
+</section>

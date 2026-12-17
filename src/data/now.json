@@ -1,0 +1,7 @@
+{
+  "updated": "2026-12-17",
+  "items": [
+    { "title": "Learning Rust", "text": "Using a CHIP-8 emulator to work through Rust, one small exercise at a time.", "href": "learn/teach-me-rust-but-make-me-do-the-work/" },
+    { "title": "Revisiting old web projects", "text": "Digging through source folders, screenshots and old mockups to put my web development history back in order.", "href": "timeline/" }
+  ]
+}
