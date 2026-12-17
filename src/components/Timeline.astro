@@ -1,0 +1,285 @@
+---
+import ProjectDemo from './ProjectDemo.astro';
+import Layout from '../layouts/Layout.astro';
+import Strip from './Strip.astro';
+
+import activity from '../data/activity.json';
+import { galleries } from '../lib/siteGalleries';
+
+const sites = [
+  ['2026', 'A Orixe', 'A walk along 135 km of coast on the way to Santiago de Compostela. The Vue components include a reading progress bar and a language switcher.', 'Vue 3 · TypeScript'],
+  ['2022', 'renard.land', 'My old game development blog. I was learning Cocos Creator and writing about it in Markdown.', 'VitePress · Vue'],
+  ['2020', 'Onze Cent Trois', 'The files for 11cent3.com describe a Paris law firm in three languages. The same navigation starts with “Studio” in Italian and “Firm” in English.', 'i18next · jQuery'],
+  ['2017', 'lab-ing.fr', '', 'Craft CMS · CodeKit'],
+  ['2017', 'Ladurner Recycling', 'A white-label site for the recycling business.', 'ExpressionEngine'],
+  // The CV gives only a range for this project.
+  ['2015–16', 'Federico Krauss', 'Graphic design portfolio at in-cube.eu.', 'WordPress'],
+  ['2015', 'Lambs Lega Animalista', 'The homepage template for the animal shelter in Monterotondo is dated January 2015. I also found two much earlier layouts, from 2008 and 2009.', 'ExpressionEngine · PHP'],
+  ['2015', 'asmallcompany.net', 'The Safari mockup dates back to 2015. My saved copy of the homepage is from 2017.', 'PHP · CodeKit'],
+  ['Nov – Dec 2014', 'ABF-lab', 'I designed and built the architecture studio’s site for desktop, tablet and phone.', 'ExpressionEngine · GSAP · RoyalSlider · LESS'],
+  ['Nov 2014', 'Tobias Stäbler', 'Photography portfolio.', 'ExpressionEngine'],
+  ['May 2014', 'Weinewolf', 'I found two layouts from May 2014 and a wine catalogue with notes in the margins. The old site used ExpressionEngine.', 'ExpressionEngine · Astro'],
+  ['Jun – Sep 2013', 'Ateliers Jean Nouvel', 'I built the phone and tablet web app for jeannouvel.fr with jQuery Mobile.', 'ExpressionEngine · RoyalSlider · jScrollPane · LESS'],
+  ['May – Jul 2013', 'VisioSuite', 'I worked on visiosuite.org for Softwork GmbH.', 'ExpressionEngine · PHP · LESS'],
+  ['Jan – Feb 2013', 'Corriere della Sera', 'I worked on the Io Politica pages for La 27esima Ora.', 'jQuery · Isotope · PHP'],
+  ['2012', 'gotzgoppert.com', 'Photography portfolio. I found an earlier copy of the homepage in my archive.', 'PHP'],
+  ['2012', 'Monteverde Guest House', 'The archived homepage dates back to 2012.', 'PHP'],
+  ['2012', '12Camp', 'The footer credits GummibearLab for development and Francesca Protopapa for design.', '12camp.net'],
+  ['Dec 2012 – Apr 2013', 'Signes Paysages', 'I designed and built the site. The Git history I found picks up again in 2017.', 'ExpressionEngine · jQuery Mobile · RoyalSlider · LESS'],
+  ['Oct – Dec 2012', 'Williams', 'An online brand book with Lonsdale Design in Paris.', ''],
+  ['Sep – Nov 2012', 'Made by COSA', 'I designed and built cosaimpari.com.', 'ExpressionEngine · Bootstrap · LESS'],
+  ['Jul – Dec 2012', 'UpCouture', '', 'OpenCart · jQuery · PHP'],
+  ['Mar – Jun 2012', 'M’zelle Violette', '', ''],
+  ['Jan – Mar 2012', 'LeGrandJeu', '', 'ExpressionEngine · jQuery · PHP'],
+  ['Jan – Feb 2012', 'Jens Stuart', 'The photography site dates back to 2012. The Git commits I found are from 2017.', 'Craft CMS · CodeKit'],
+  ['2011', 'Atelier EEM', 'I found my name in humans.txt, right next to my old alias, GummibearLab.', 'atelier-eem.org'],
+  ['Nov 2011', 'Roman Seban', 'An archived screenshot with a few blank spaces where the images should be.', ''],
+  ['2011', 'Squame', 'I had this fanzine down as a 2015–16 project in my CV. Then I found a screenshot of squame.net from 2011.', ''],
+  ['May 2011', 'Widepilot', 'Three layouts from a folder of mockups.', ''],
+  ['Sep 2010 – Feb 2011', 'Chiostro del Bramante', 'I designed and built chiostrodelbramante.it.', 'ExpressionEngine · jQuery · PHP'],
+  ['Aug 2010', 'Il Pistrice', 'A homepage design I found in a Photoshop file.', ''],
+  ['May – Sep 2009', 'Piccoli Turisti Curiosi', 'I designed and built piccolituristi.turismoroma.it for the City of Rome.', 'ExpressionEngine · jQuery · PHP'],
+  ['2016', 'Le Vadrouilleur', '', ''],
+  ['2014', 'atelier-bruissements.info', '', ''],
+  ['2014', 'Stiletto Academy', '', 'stilettoacademy.com'],
+  ['2014', 'Théâtre Suivant', '', 'theatresuivant.fr'],
+  ['2013', 'Camille Verrier', '', 'camilleverrier.com'],
+  ['2013', 'Damian Garozzo', '', 'damiangarozzo.com'],
+  ['2013', 'fmdevcon.com', '', ''],
+  ['2013', 'GummibearLab', 'My personal site under an earlier alias.', 'gummibearlab.com'],
+  ['2013', 'madebycosa.com', '', ''],
+  ['2013', 'Softwork', '', 'softwork.com'],
+  ['2013', 'VisioSoft', 'One of a series of white-label sites.', 'visiosoft.de'],
+  ['2012', 'Anicia Ragazzi', '', 'aniciaragazzi.it'],
+  ['2012', 'Atelier JMCA', '', 'atelierjmca.com'],
+  ['2012', 'Atelier de Paysages', '', 'atelierdepaysages.fr'],
+  ['2012', 'Enel Family Birthday', '', 'enelfamilybirthday.com'],
+  ['2012', 'Gaia Russo', '', 'WordPress'],
+  ['2012', 'G-Cars', 'Photography site for Götz Göppert.', 'gcars.cc'],
+  ['2012', 'JBRock', '', 'WordPress'],
+  ['2012', 'Marie Malterre', '', 'mariemalterre.com'],
+  ['2012', 'Il mestiere di scrivere', 'Luisa Carrada’s website.', 'mestierediscrivere.com'],
+  ['2012', 'Muscle ton jeu Robert', '', 'muscletonjeurobert.com'],
+  ['2012', 'Wundernest', 'I found my old alias, GummibearLab, in the author field of the WordPress theme.', 'WordPress'],
+  ['2011', 'Il mestiere di scrivere · Blog', '', 'WordPress'],
+  ['2010', 'Antonella Abbatiello', '', 'antonellaabbatiello.it'],
+  ['2010', 'Bombanella Studio', '', 'bombanellastudio.it'],
+  ['2010', 'Cristiana Cerretti', '', 'cristianacerretti.it'],
+  ['2010', 'Gange Group', 'I built the site, but it never went live.', 'gangegroup.it'],
+  ['2010', 'Libri con le ruote', 'I built the bookshop’s original site and later redesigned it.', 'libriconleruote.it'],
+  ['2010', 'Paolo Carlucci', '', ''],
+];
+
+interface Props {
+  archiveFiles?: Record<string, string[]>;
+  archivePreviews?: Record<string, { src: string; caption: string; alt: string }[]>;
+}
+const { archiveFiles = {}, archivePreviews = {} } = Astro.props;
+
+const groups = new Map<string, typeof sites>();
+for (const site of sites) {
+  const date = site[0];
+  const year = date === '2015–16' ? '2015–2016' : date.match(/\d{4}/)?.[0] ?? 'Undated';
+  const group = groups.get(year);
+  if (group) group.push(site);
+  else groups.set(year, [site]);
+}
+for (const year of Object.keys(archiveFiles)) {
+  if (!groups.has(year)) groups.set(year, []);
+}
+const years = [...groups.keys()].sort((a, b) => b.localeCompare(a));
+// Use the start year for date ranges, including the 2015–16 CV entry.
+const starts = sites.map(([date]) => Number(date.match(/\d{4}/)![0]));
+const first = Math.min(...starts);
+const last = Math.max(...starts);
+const counts = Array.from({ length: last - first + 1 }, (_, i) =>
+  starts.filter(year => year === first + i).length
+);
+const snapshotYear = Number(activity.today.slice(0, 4));
+const charts = [
+  { name: 'Sites', unit: 'sites', last, counts },
+  { name: 'GitHub', unit: 'contributions', last: snapshotYear, counts: activity.github },
+  { name: 'GitLab', unit: 'events', last: snapshotYear, counts: activity.gitlab },
+].map(series => {
+  const first = series.last - series.counts.length + 1;
+  const peak = Math.max(1, ...series.counts);
+  const points = series.counts.map((count, i) => ({
+    year: first + i, count,
+    target: series.name === 'Sites' && count ? years.find(year => year.startsWith(String(first + i))) : undefined,
+    x: i * 100 / (series.counts.length - 1), y: 100 - count * 100 / peak,
+  }));
+  return {
+    ...series, first, points,
+    total: series.counts.reduce((sum, n) => sum + n, 0),
+    trace: points.map(({ x, y }) => `${x},${y}`).join(' '),
+  };
+});
+---
+<Layout title="Timeline" description="A field notebook of websites I’ve worked on over the years.">
+  <div class="row"><div class="col intro">
+    <span class="eyebrow">// web development · field notes</span>
+    <h1>Timeline</h1>
+    <p>I’ve been digging through old project folders. Some sites still run. For others, all I have is a name and a few dates.</p>
+    <small class="mono">I’m piecing together the dates from my CV, LinkedIn, Git history and old files. The Sites chart counts each site once, using the first year listed.</small>
+  </div></div>
+  <div class="row">
+    <div class="col switches mono" role="group" aria-label="Activity chart">
+      {charts.map(({ name }, i) => (
+        <button aria-pressed={i === 0 ? 'true' : 'false'} aria-controls={`chart-${name}`}>{name}</button>
+      ))}
+    </div>
+    {charts.map(({ name, total, unit, first, last, points, trace }, i) => (
+      <figure class="col stats" id={`chart-${name}`} hidden={i !== 0} aria-label={name}>
+        <figcaption>
+          <span><strong>{total.toLocaleString('en-US')}</strong> {unit}</span>
+          <span class="mono">{first}–{last}</span>
+          {name !== 'Sites' && <small class="mono">As of {activity.today}</small>}
+        </figcaption>
+        <div class="chart">
+          <div class="plot">
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              {points.map(({ x }) => <line x1={x} x2={x} y1="0" y2="100" />)}
+              {[0, 25, 50, 75, 100].map(y => <line x1="0" x2="100" y1={y} y2={y} />)}
+              {Array.from({ length: 9 }, (_, i) => (
+                <polyline points={trace} transform={`translate(0 ${i * 10}) scale(1 ${1 - i / 10})`} opacity={0.45 - i * 0.045} />
+              ))}
+              <polyline class="ridge" points={trace} />
+              <polyline class="signal" points={trace} pathLength="100" />
+            </svg>
+            {points.map(({ year, target, count, x, y }, i) => (
+              <div class="tick mono" style={`left:${x}%;--y:${y}%`}>
+                {target ? (
+                  <a href={`#year-${target}`} aria-label={`${year}, ${count} ${count === 1 ? 'site' : 'sites'}`}>
+                    <span>{count}</span>
+                  </a>
+                ) : name !== 'Sites' && (
+                  <span class="value" aria-label={`${year}, ${count} ${unit}`} role="img"><span>{count}</span></span>
+                )}
+                <small class:list={{ major: points.length <= 6 || (i % 3 === 0 && year < last - 1) || year === last }}>{year}</small>
+              </div>
+            ))}
+          </div>
+        </div>
+      </figure>
+    ))}
+  </div>
+  <Strip />
+  {years.map(year => (
+    <section>
+      <div class="row"><h2 class="col yr" id={`year-${year}`}>{year}</h2></div>
+      {groups.get(year)!.map(([, name, note, stack]) => {
+        const slides = galleries.get(name);
+        return (
+          <div class="row">
+            <article class="col body">
+              <h3>{name}</h3>
+              {note && <p>{note}</p>}
+              {stack && <small class="mono">{stack}</small>}
+              {slides && (
+                <ProjectDemo href={slides[0].src} label={name} slides={slides}>
+                  {slides.length > 1 ? `View gallery · ${slides.length} images` : `View ${slides[0].caption.split(' · ')[0].toLowerCase()}`}
+                </ProjectDemo>
+              )}
+            </article>
+          </div>
+        );
+      })}
+      {archiveFiles[year] && (
+        <div class="row"><div class="col pending">
+          <h3 class="mono">Archive finds · to verify</h3>
+          <ul>{archiveFiles[year].map(name => (
+            <li>
+              {name}
+              {archivePreviews[name] && (
+                <ProjectDemo href={archivePreviews[name][0].src} label={name} slides={archivePreviews[name]}>
+                  View mockup
+                </ProjectDemo>
+              )}
+            </li>
+          ))}</ul>
+        </div></div>
+      )}
+    </section>
+  ))}
+</Layout>
+<script>
+  const switches = document.querySelectorAll<HTMLButtonElement>('.switches button');
+  for (const button of switches) {
+    button.addEventListener('click', () => {
+      for (const item of switches) {
+        const active = item === button;
+        item.setAttribute('aria-pressed', String(active));
+        document.getElementById(item.getAttribute('aria-controls')!)!.hidden = !active;
+      }
+    });
+  }
+</script>
+
+<style>
+  .switches { display:flex; border-bottom:1px solid var(--line); }
+  .switches button { color:var(--mut); background:none; border:none; border-right:1px solid var(--line); padding:0 24px; min-height:44px; cursor:pointer; font:inherit; font-size:14px; }
+  .switches button:hover { color:var(--fg); }
+  .switches button[aria-pressed=true] { color:var(--acc); background:var(--hover); box-shadow:inset 0 -2px var(--acc); }
+  .stats[hidden] { display:none; }
+  .stats small.mono { font-size:11px; }
+  .stats:not(#chart-Sites) strong { display:block; font-size:46px; }
+  @media(max-width:500px) {
+    .switches button { flex:1; padding:0 8px; }
+    .stats:not(#chart-Sites) strong { font-size:30px; }
+    #chart-GitHub .value span { writing-mode:vertical-rl; transform:rotate(180deg); }
+    #chart-GitHub .chart { padding-top:50px; }
+  }
+  .intro, .body { display:grid; gap:12px; padding:32px; }
+  .pending { padding:24px 32px; }
+  .pending h3 { font-size:13px; font-weight:400; color:var(--mut); }
+  .pending ul { list-style:none; padding:0; margin:16px 0 0; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap:12px 20px; overflow-wrap:anywhere; }
+  .intro { padding-block:64px 36px; }
+  .stats { display:grid; grid-template-columns:230px 1fr; }
+  figcaption { display:grid; align-content:center; gap:10px; padding:32px; border-right:1px solid var(--line); font-size:22px; }
+  figcaption strong { color:var(--acc); font:500 64px/1 'Space Grotesk', sans-serif; letter-spacing:-.06em; }
+  figcaption .mono { color:var(--mut); font-size:15px; }
+  .chart { padding:48px 46px 52px; }
+  .plot { position:relative; height:120px; }
+  svg { position:absolute; width:100%; height:100%; overflow:visible; }
+  line, polyline { vector-effect:non-scaling-stroke; fill:none; stroke:var(--line); }
+  polyline { stroke:var(--acc); }
+  .ridge { stroke-width:2; }
+  .signal { display:none; }
+  .tick { position:absolute; top:0; bottom:0; width:0; }
+  .tick small { position:absolute; top:calc(100% + 14px); transform:translateX(-50%); font-size:11px; }
+  .tick :is(a,.value) { position:absolute; top:var(--y); transform:translate(-50%, -50%); display:grid; place-items:center; width:32px; height:40px; }
+  .tick :is(a,.value)::before { content:''; width:5px; height:5px; background:var(--bg); border:1px solid var(--acc); }
+  .tick :is(a,.value) span { position:absolute; bottom:calc(50% + 9px); font-size:12px; color:var(--fg); }
+  .tick a:is(:hover,:focus-visible)::before { background:var(--neon); border-color:var(--neon); }
+  .tick:has(a:is(:hover,:focus-visible)) :is(small,span) { color:var(--neon); }
+  @media (prefers-reduced-motion:no-preference) {
+    .signal { display:block; stroke:var(--neon); stroke-width:2.5; stroke-dasharray:3 110; animation:signal 5s linear infinite; }
+    @keyframes signal { from { stroke-dashoffset:4; } 64%,to { stroke-dashoffset:-106; } }
+  }
+  @media(max-width:980px) {
+    .stats { grid-template-columns:1fr; }
+    figcaption { display:flex; align-items:baseline; justify-content:space-between; border:0; padding:22px 24px 0; }
+    figcaption strong { font-size:44px; }
+    .chart { padding:40px 32px 48px; }
+    .tick small:not(.major) { display:none; }
+    .stats:not(#chart-Sites) figcaption { align-items:center; flex-wrap:wrap; }
+    .tick a { width:min(32px, 4.65vw); }
+  }
+  @media(max-width:500px) {
+    .tick .value { width:0; }
+    .tick :is(a,.value) span { font-size:10px; }
+  }
+  .body { overflow-wrap:anywhere; }
+  h1, h3, p { margin:0; }
+  h1 { font-size:clamp(40px,6vw,56px); letter-spacing:-.035em; }
+  h3 { font-size:22px; }
+  p, small { max-width: 68ch; line-height:1.6; color:var(--mut); }
+  p { max-width:60ch; }
+  .intro p { font-size:20px; color:var(--fg); }
+  .eyebrow, a { color:var(--acc); font-size:14px; }
+  @media(max-width:820px) {
+    .yr { padding:16px 20px; }
+    .body, .pending { padding:24px 20px; }
+    .intro { padding:40px 20px; }
+  }
+</style>

@@ -1,0 +1,205 @@
+import type { ImageMetadata } from 'astro';
+
+const files = import.meta.glob<ImageMetadata>('../assets/websites/*.{png,jpg,webp}', { eager: true, import: 'default' });
+
+function slide(file: string, caption: string, alt: string, archive?: string) {
+  return { src: files[`../assets/websites/${file}`].src, caption, alt, archive };
+}
+
+export const galleries = new Map([
+  ['Lambs Lega Animalista', [
+    slide('lambs-2016.webp', 'Screenshot · 6 February 2016', 'The Monterotondo shelter homepage with two illustrated dogs and an adoption grid.', 'https://web.archive.org/web/20160206052411/http://www.lambslegaanimalista.org/'),
+    slide('lambs-2008.webp', 'Mockup · January 2008', 'A striped green header and a colourful sidebar with portraits of dogs.'),
+    slide('lambs-2009.webp', 'Mockup · April 2009', 'An early layout with a dog mascot, a cream header and an empty news column.'),
+  ]],
+  ['A Orixe', [
+    slide('orixe.webp', 'Screenshot · Local build', 'An illustrated coastal path winding around a blue bay.'),
+  ]],
+  ['Wundernest', [
+    slide('wundernest.webp', 'Mockup · 2012', 'A long three-column blog layout with illustrated posts and photographs.'),
+  ]],
+  ['Atelier EEM', [
+    slide('eem.webp', 'Partial screenshot · 24 June 2011', 'Architecture project index with a landscape photo and a missing thumbnail.', 'https://web.archive.org/web/20110624151225/http://www.atelier-eem.org/'),
+  ]],
+  ['LeGrandJeu', [
+    slide("portfolio-lgj-legrandjeu.webp", "Portfolio presentation", "LeGrandJeu — archived portfolio presentation"),
+    slide("portfolio-lgj-legrandjeu_article.webp", "Portfolio presentation", "LeGrandJeu — archived portfolio presentation"),
+    slide("portfolio-lgj-legrandjeu_blog.webp", "Portfolio presentation", "LeGrandJeu — archived portfolio presentation"),
+    slide("portfolio-lgj-legrandjeu_desktop.webp", "Portfolio presentation", "LeGrandJeu — archived portfolio presentation"),
+    slide("portfolio-lgj-legrandjeu_ipad.webp", "Portfolio presentation", "LeGrandJeu — archived portfolio presentation"),
+    slide("portfolio-lgj-legrandjeu_mobile.webp", "Portfolio presentation", "LeGrandJeu — archived portfolio presentation"),
+    slide("mail-legrandjeu-1.webp", "Mockup · January 2012 · Design proposal 1", "LeGrandJeu — January 2012 · Design proposal 1"),
+    slide("mail-legrandjeu-2.webp", "Mockup · January 2012 · Design proposal 2", "LeGrandJeu — January 2012 · Design proposal 2"),
+    slide("mail-legrandjeu-3.webp", "Mockup · January 2012 · Design proposal 3", "LeGrandJeu — January 2012 · Design proposal 3"),
+    slide("mail-legrandjeu-4.webp", "Mockup · 2012 · Layout study 1", "LeGrandJeu — 2012 · Layout study 1"),
+    slide("mail-legrandjeu-5.webp", "Mockup · 2012 · Layout study 2", "LeGrandJeu — 2012 · Layout study 2"),
+    slide("mail-legrandjeu-6.webp", "Mockup · 2012 · Layout study 3", "LeGrandJeu — 2012 · Layout study 3"),
+    slide('legrand.webp', 'Partial screenshot · 11 June 2012', 'Le Grand Jeu header and sidebar with glasses. The main panel did not load.', 'https://web.archive.org/web/20120611151012/http://legrandj.eu:80/'),
+  ]],
+  ['Ateliers Jean Nouvel', [
+    slide("portfolio-jn-jn.webp", "Portfolio presentation", "Ateliers Jean Nouvel — archived portfolio presentation"),
+    slide("portfolio-jn-jn_2.webp", "Portfolio presentation", "Ateliers Jean Nouvel — archived portfolio presentation"),
+    slide("portfolio-jn-jn_3.webp", "Portfolio presentation", "Ateliers Jean Nouvel — archived portfolio presentation"),
+    slide("portfolio-jn-jn_4.webp", "Portfolio presentation", "Ateliers Jean Nouvel — archived portfolio presentation"),
+    slide("portfolio-jn-jn_5.webp", "Portfolio presentation", "Ateliers Jean Nouvel — archived portfolio presentation"),
+    slide("portfolio-jn-jn_6.webp", "Portfolio presentation", "Ateliers Jean Nouvel — archived portfolio presentation"),
+    slide("portfolio-jn-jn_7.webp", "Portfolio presentation", "Ateliers Jean Nouvel — archived portfolio presentation"),
+    slide("portfolio-jn-jn_8.webp", "Portfolio presentation", "Ateliers Jean Nouvel — archived portfolio presentation"),
+    slide('jn-home.webp', 'Screenshot · 11 May 2015 · Language selection', 'The Ateliers Jean Nouvel name in red over a black background with English and French links.', 'https://web.archive.org/web/20150511094332/http://www.jeannouvel.fr:80/'),
+    slide('ajn.png', 'Launch screen · Tablet', 'An orange hand tapping a dark screen.'),
+  ]],
+  ['Made by COSA', [
+    slide("portfolio-cosaimpari-madebycosa_1.webp", "Portfolio presentation", "Made by COSA — archived portfolio presentation"),
+    slide("portfolio-cosaimpari-madebycosa_2.webp", "Portfolio presentation", "Made by COSA — archived portfolio presentation"),
+    slide("portfolio-cosaimpari-madebycosa_3.webp", "Portfolio presentation", "Made by COSA — archived portfolio presentation"),
+    slide("portfolio-cosaimpari-madebycosa_4.webp", "Portfolio presentation", "Made by COSA — archived portfolio presentation"),
+    slide("portfolio-cosaimpari-madebycosa_5.webp", "Portfolio presentation", "Made by COSA — archived portfolio presentation"),
+    slide("portfolio-cosaimpari-madebycosa_6.webp", "Portfolio presentation", "Made by COSA — archived portfolio presentation"),
+    slide("portfolio-cosaimpari-madebycosa_7.webp", "Portfolio presentation", "Made by COSA — archived portfolio presentation"),
+    slide("portfolio-cosaimpari-madebycosa_8.webp", "Portfolio presentation", "Made by COSA — archived portfolio presentation"),
+    slide('cosaimpari.webp', 'Screenshot · 30 October 2012', 'The Impari homepage showing the same course on several devices.', 'https://web.archive.org/web/20121030175321/http://www.cosaimpari.com:80/'),
+  ]],
+  ['UpCouture', [
+    slide("portfolio-upcouture-upcouture.webp", "Portfolio presentation", "UpCouture — archived portfolio presentation"),
+    slide("portfolio-upcouture-upcouture_2.webp", "Portfolio presentation", "UpCouture — archived portfolio presentation"),
+    slide("portfolio-upcouture-upcouture_3.webp", "Portfolio presentation", "UpCouture — archived portfolio presentation"),
+    slide("portfolio-upcouture-upcouture_4.webp", "Portfolio presentation", "UpCouture — archived portfolio presentation"),
+    slide("portfolio-upcouture-upcouture_5.webp", "Portfolio presentation", "UpCouture — archived portfolio presentation"),
+    slide("portfolio-upcouture-upcouture_6.webp", "Portfolio presentation", "UpCouture — archived portfolio presentation"),
+    slide('upcouture.webp', 'Screenshot · 12 May 2013', 'The French storefront with a photograph and a product carousel.', 'https://web.archive.org/web/20130512103247/http://www.upcouture.com/'),
+  ]],
+  ['VisioSuite', [
+    slide("portfolio-visiosuite-visiosuite.webp", "Portfolio presentation", "VisioSuite — archived portfolio presentation"),
+    slide("portfolio-visiosuite-visiosuite_2.webp", "Portfolio presentation", "VisioSuite — archived portfolio presentation"),
+    slide("mail-visiosuite-1.webp", "Mockup · 2013 · Company page", "VisioSuite — 2013 · Company page"),
+    slide("mail-visiosuite-2.webp", "Mockup · 2013 · Home", "VisioSuite — 2013 · Home"),
+    slide("mail-visiosuite-3.webp", "Mockup · 2013 · Product page", "VisioSuite — 2013 · Product page"),
+    slide('visiosuite.webp', 'Screenshot · 24 September 2013', 'Four coloured software boxes above the German-language homepage.', 'https://web.archive.org/web/20130924134346/http://visiosuite.org'),
+  ]],
+  ['Monteverde Guest House', [
+    slide("portfolio-monteverde-monteverde.webp", "Portfolio presentation", "Monteverde Guest House — archived portfolio presentation"),
+    slide("portfolio-monteverde-monteverde_2.webp", "Portfolio presentation", "Monteverde Guest House — archived portfolio presentation"),
+    slide("portfolio-monteverde-monteverde_5.webp", "Portfolio presentation", "Monteverde Guest House — archived portfolio presentation"),
+    slide("portfolio-monteverde-monteverde_6.webp", "Portfolio presentation", "Monteverde Guest House — archived portfolio presentation"),
+    slide("portfolio-monteverde-monteverde_7.webp", "Portfolio presentation", "Monteverde Guest House — archived portfolio presentation"),
+    slide('monteverde.webp', 'Screenshot · 10 January 2016', 'Guesthouse introduction beside a booking calendar and room photographs.', 'https://web.archive.org/web/20160110210323/http://monteverdeguesthouse.com/'),
+  ]],
+  ['Squame', [
+    slide('squame.png', 'Screenshot · September 2011 · Home', 'Diagonal navigation over a pattern of pale green scales.'),
+    slide('squame2.webp', 'Screenshot · September 2011 · Artists', 'A mosaic of illustrations next to the artist index.'),
+    slide('squame3.webp', 'Screenshot · September 2011 · Artists by issue', 'The issue selector expanded above the illustration grid.'),
+    slide('squame4.webp', 'Screenshot · September 2011 · Écailles', 'A red illustrated cover beside the introduction to the fanzine.'),
+  ]],
+  ['Piccoli Turisti Curiosi', [
+    slide("portfolio-ptc-ptc.webp", "Portfolio presentation", "Piccoli Turisti Curiosi — archived portfolio presentation"),
+    slide("portfolio-ptc-ptc_2.webp", "Portfolio presentation", "Piccoli Turisti Curiosi — archived portfolio presentation"),
+    slide("portfolio-ptc-ptc_4.webp", "Portfolio presentation", "Piccoli Turisti Curiosi — archived portfolio presentation"),
+    slide('piccoli.jpg', 'Mockup · September 2008 · Homepage', 'A red and white page with illustrated guides Gigi and Lella.'),
+  ]],
+  ['ABF-lab', [
+    slide('abf.webp', 'Sketch · August 2014 · Homepage', 'Hand-drawn navigation with notes on the opening animation.'),
+  ]],
+  ['asmallcompany.net', [
+    slide("live-asmallcompany.net.webp", "Live website · 17 December 2026", "Fashion photograph with the A Small Company logo and four navigation links."),
+    slide('small.webp', 'Mockup · October 2015 · Safari', 'A full-width fashion photograph in a Safari window.'),
+  ]],
+  ['Weinewolf', [
+    slide("mail-weinewolf-1.webp", "Mockup · 2014 · Typography and palette", "Weinewolf — 2014 · Typography and palette"),
+    slide("mail-weinewolf-2.webp", "Mockup · 2014 · Desktop", "Weinewolf — 2014 · Desktop"),
+    slide("mail-weinewolf-3.webp", "Mockup · 2014 · Page structure", "Weinewolf — 2014 · Page structure"),
+    slide("mail-weinewolf-4.webp", "Mockup · 2014 · Tablet", "Weinewolf — 2014 · Tablet"),
+    slide("mail-weinewolf-5.webp", "Mockup · 2014 · Mobile", "Weinewolf — 2014 · Mobile"),
+    slide('wein1.webp', 'Mockup · May 2014 · First layout', 'A white wordmark over a black and white photograph of grapes.'),
+    slide('wein2.webp', 'Mockup · May 2014 · Second layout', 'The vineyard photograph with a larger wordmark and navigation.'),
+    slide('wine.webp', 'Mockup · January 2015 · Wine catalogue', 'A wine list with red layout annotations in the margin.'),
+  ]],
+  ['Corriere della Sera', [
+    slide("portfolio-27h-1.webp", "Portfolio presentation", "Corriere della Sera — archived portfolio presentation"),
+    slide("portfolio-27h-2.webp", "Portfolio presentation", "Corriere della Sera — archived portfolio presentation"),
+    slide("portfolio-27h-3.webp", "Portfolio presentation", "Corriere della Sera — archived portfolio presentation"),
+    slide("portfolio-27h-4.webp", "Portfolio presentation", "Corriere della Sera — archived portfolio presentation"),
+    slide("portfolio-27h-io.webp", "Portfolio presentation", "Corriere della Sera — archived portfolio presentation"),
+    slide("portfolio-27h-io_2.webp", "Portfolio presentation", "Corriere della Sera — archived portfolio presentation"),
+    slide("portfolio-27h-io_3.webp", "Portfolio presentation", "Corriere della Sera — archived portfolio presentation"),
+    slide("portfolio-27h-io_4.webp", "Portfolio presentation", "Corriere della Sera — archived portfolio presentation"),
+    slide("portfolio-27h-io_5.webp", "Portfolio presentation", "Corriere della Sera — archived portfolio presentation"),
+    slide("portfolio-27h-io_6.webp", "Portfolio presentation", "Corriere della Sera — archived portfolio presentation"),
+    slide("portfolio-27h-io_7.webp", "Portfolio presentation", "Corriere della Sera — archived portfolio presentation"),
+    slide("mail-corriere-della-sera-1.webp", "Mockup · 2013 · Candidate interview", "Corriere della Sera — 2013 · Candidate interview"),
+    slide('politics.webp', 'Mockup · January 2013 · Io Politica', 'A candidate interview and topic selector on a grey background.'),
+    slide('mobile.webp', 'Mockup · January 2013 · Portrait', 'Candidate portraits and red topic tiles in a narrow grid.'),
+    slide('tablet.webp', 'Mockup · January 2013 · Landscape', 'A wider grid with a circular prompt in the middle.'),
+    slide('columns.webp', 'Mockup · February 2013 · Two columns', 'Five narrow layouts showing the steps from selection to interview.'),
+  ]],
+  ['Chiostro del Bramante', [
+    slide("portfolio-chiostro-chiostro.webp", "Portfolio presentation", "Chiostro del Bramante — archived portfolio presentation"),
+    slide("portfolio-chiostro-chiostro_2.webp", "Portfolio presentation", "Chiostro del Bramante — archived portfolio presentation"),
+    slide("portfolio-chiostro-chiostro_3.webp", "Portfolio presentation", "Chiostro del Bramante — archived portfolio presentation"),
+    slide("portfolio-chiostro-chiostro_4.webp", "Portfolio presentation", "Chiostro del Bramante — archived portfolio presentation"),
+    slide('chiostro.webp', 'Mockup · November 2010 · Version 1', 'A red navigation bar and exhibition cards below the main banner.'),
+    slide('chiostro2.webp', 'Mockup · November 2010 · Version 2', 'The homepage with purple navigation and footer.'),
+    slide('chiostro3.webp', 'Mockup · November 2010 · Version 3', 'A taller layout with multiple rows of exhibition cards.'),
+    slide('chiostro4.webp', 'Mockup · December 2010 · Version 4', 'Red navigation returns above a large portrait and a row of cards.'),
+  ]],
+  ['Roman Seban', [
+    slide('roman.webp', 'Screenshot · November 2011', 'A typographic project index with highlighted titles and placeholder rectangles.'),
+  ]],
+  ['Il Pistrice', [
+    slide('pistrice.webp', 'Mockup · August 2010', 'An illustrated homepage with news on the left and two painted faces on the right.'),
+  ]],
+  ['Widepilot', [
+    slide('wp.webp', 'Mockup · May 2011 · Home', 'A green and grey homepage with news in a sidebar.'),
+    slide('Work.webp', 'Mockup · May 2011 · Work', 'A two-column page with a green highlighted submenu.'),
+    slide('Ideas.webp', 'Mockup · May 2011 · Ideas', 'A wide text column below the main navigation.'),
+  ]],
+  ['12Camp', [
+    slide("portfolio-12camp-12camp.webp", "Portfolio presentation", "12Camp — archived portfolio presentation"),
+    slide("portfolio-12camp-12camp_2.webp", "Portfolio presentation", "12Camp — archived portfolio presentation"),
+    slide("portfolio-12camp-12camp_desktop.webp", "Portfolio presentation", "12Camp — archived portfolio presentation"),
+    slide("portfolio-12camp-12camp_desktop_2.webp", "Portfolio presentation", "12Camp — archived portfolio presentation"),
+  ]],
+  ['Signes Paysages', [
+    slide("portfolio-signes-signes.webp", "Portfolio presentation", "Signes Paysages — archived portfolio presentation"),
+    slide("portfolio-signes-signes_1.webp", "Portfolio presentation", "Signes Paysages — archived portfolio presentation"),
+    slide("portfolio-signes-signes_2.webp", "Portfolio presentation", "Signes Paysages — archived portfolio presentation"),
+    slide("portfolio-signes-signes_3.webp", "Portfolio presentation", "Signes Paysages — archived portfolio presentation"),
+    slide("portfolio-signes-signes_4.webp", "Portfolio presentation", "Signes Paysages — archived portfolio presentation"),
+  ]],
+  ['GummibearLab', [
+    slide("portfolio-gbl-gbl.webp", "Portfolio presentation", "GummibearLab — archived portfolio presentation"),
+    slide("portfolio-gbl-gbl_2.webp", "Portfolio presentation", "GummibearLab — archived portfolio presentation"),
+    slide("portfolio-gbl-gbl_3.webp", "Portfolio presentation", "GummibearLab — archived portfolio presentation"),
+    slide("portfolio-gbl-gbl_4.webp", "Portfolio presentation", "GummibearLab — archived portfolio presentation"),
+  ]],
+  ['Federico Krauss', [
+    slide("portfolio-incube-in_cube.webp", "Portfolio presentation", "Federico Krauss — archived portfolio presentation"),
+    slide("portfolio-incube-in_cube_2.webp", "Portfolio presentation", "Federico Krauss — archived portfolio presentation"),
+    slide("portfolio-incube-in_cube_3.webp", "Portfolio presentation", "Federico Krauss — archived portfolio presentation"),
+    slide("portfolio-incube-in_cube_4.webp", "Portfolio presentation", "Federico Krauss — archived portfolio presentation"),
+    slide("portfolio-incube-in_cube_5.webp", "Portfolio presentation", "Federico Krauss — archived portfolio presentation"),
+  ]],
+  ['Atelier JMCA', [
+    slide("portfolio-jmca-jmca.webp", "Portfolio presentation", "Atelier JMCA — archived portfolio presentation"),
+    slide("portfolio-jmca-jmca_1.webp", "Portfolio presentation", "Atelier JMCA — archived portfolio presentation"),
+    slide("portfolio-jmca-jmca_2.webp", "Portfolio presentation", "Atelier JMCA — archived portfolio presentation"),
+    slide("portfolio-jmca-jmca_2_1.webp", "Portfolio presentation", "Atelier JMCA — archived portfolio presentation"),
+    slide("portfolio-jmca-jmca_2_2.webp", "Portfolio presentation", "Atelier JMCA — archived portfolio presentation"),
+    slide("portfolio-jmca-jmca_3.webp", "Portfolio presentation", "Atelier JMCA — archived portfolio presentation"),
+  ]],
+  ['Tobias Stäbler', [
+    slide("portfolio-tobiasstabler-tablette_smartphone.webp", "Portfolio presentation", "Tobias Stäbler — archived portfolio presentation"),
+  ]],
+  ['Onze Cent Trois', [
+    slide("live-11cent3.com.webp", "Live website · 17 December 2026", "Onze Cent Trois Avocats logo over a photograph of a suited figure."),
+  ]],
+  ['Antonella Abbatiello', [
+    slide("live-antonellaabbatiello.it.webp", "Live website · 17 December 2026", "An illustrated landscape below the navigation of Antonella Abbatiello’s website."),
+  ]],
+  ['gotzgoppert.com', [
+    slide("live-gotzgoppert.com.webp", "Live website · 17 December 2026", "Götz Göppert’s photography portfolio featuring a person in a red jacket."),
+  ]],
+  ['Théâtre Suivant', [
+    slide('wayback-theatresuivant-home.webp', 'Screenshot · 18 December 2014 · Intro transition restored', 'Black and white stage photograph with the Théâtre Suivant wordmark and navigation.', 'https://web.archive.org/web/20141218091756/http://theatresuivant.fr/'),
+    slide('wayback-theatresuivant-main.webp', 'Partial screenshot · 7 December 2013 · Intro transition restored', 'Dark project index with monochrome photographs and the theatre navigation.', 'https://web.archive.org/web/20131207115736/http://theatresuivant.fr/main.html'),
+  ]],
+]);

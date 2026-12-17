@@ -64,19 +64,22 @@ const sizes = detail ? '(max-width: 466px) calc(100vw - 66px), 400px'
   .cover {
     position: relative;
     overflow: hidden;
-    aspect-ratio: 16 / 9;
+    flex: none;
     width: 100%;
     background: #121724;
   }
-  .detail { width: min(100%, 400px); flex: none; }
+  /* Size the frame from its own width, independently of the card's flex height. */
+  .cover::before { content: ''; display: block; padding-top: 56.25%; }
+  .detail { width: min(100%, 400px); }
+  svg { position: absolute; }
   img, canvas {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
+    object-fit: cover;
   }
   img {
-    object-fit: cover;
     transform: rotate(-6deg) scale(1.2);
   }
   [data-project="vue-three-playground"] img { transform: none; }

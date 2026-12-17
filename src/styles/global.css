@@ -121,7 +121,7 @@ a{color:var(--acc);text-decoration:none}a:hover{color:var(--fg)}
 .empty{padding:48px 32px;color:var(--mut);font-family:var(--font-mono);font-size:14px}
 .cell{text-decoration:none}
 .entry[hidden],.row[hidden]{display:none}
-.yr{padding:20px 32px;font-family:var(--font-mono);font-size:13px;letter-spacing:.04em;color:var(--mut);background:var(--hover)}
+.yr{font-weight:500;padding:20px 32px;font-family:var(--font-mono);font-size:13px;letter-spacing:.04em;color:var(--mut);background:var(--hover)}
 .nav2{display:flex;flex-direction:column;gap:8px;flex:1 1 300px;min-width:0;box-sizing:border-box;padding:32px;color:inherit;transition:background .15s}
 .nav2:hover{background:var(--hover);color:inherit}
 

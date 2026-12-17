@@ -3,29 +3,46 @@ interface Props {
   href: string;
   label: string;
   game?: boolean;
+  slides?: { src: string; caption: string; alt: string; archive?: string }[];
 }
 
-const { href, label, game = false } = Astro.props;
+const { href, label, game = false, slides = [] } = Astro.props;
 ---
 
 <div class="project-demo mono">
   <a href={href} aria-haspopup="dialog" class:list={[game && 'btn btn-p']}>
-    {label}{!game && ' (GIF)'}
+    <slot>{label}{!game && ' (GIF)'}</slot>
   </a>
   {game && <a href={href}>Open standalone ↗</a>}
-  <dialog aria-label={label}>
+  <dialog aria-label={label} class:list={{ gallery: slides.length > 0, single: slides.length === 1 }}>
     <div class="panel">
       <div class="bar">
         <a href={href} target="_blank" rel="noopener">{label}&nbsp;↗</a>
         <form method="dialog"><button autofocus>Close ×</button></form>
       </div>
       {game && <p>Arrow keys to move · Z to start and fire · X for a cherry bomb · Esc or Tab to exit</p>}
-      <template>
-        {game
-          ? <iframe title="Eyenoid for PICO-8" sandbox="allow-scripts" src={href}></iframe>
-          : <img src={href} alt={label} />}
-      </template>
+      {slides.length ? slides.map(slide => (
+        <template data-caption={slide.caption} data-archive={slide.archive}>
+          <img src={slide.src} alt={slide.alt} />
+        </template>
+      )) : (
+        <template>
+          {game
+            ? <iframe title="Eyenoid for PICO-8" sandbox="allow-scripts" src={href}></iframe>
+            : <img src={href} alt={label} />}
+        </template>
+      )}
       <div class="media"></div>
+      {slides.length > 0 && (
+        <div class="controls">
+          {slides.length > 1 && <button aria-label="Previous image" data-step="-1">←</button>}
+          <div class="caption">
+            <span role="status" aria-atomic="true"></span>
+            <a hidden target="_blank" rel="noopener">Wayback Machine ↗</a>
+          </div>
+          {slides.length > 1 && <button aria-label="Next image" data-step="1">→</button>}
+        </div>
+      )}
     </div>
   </dialog>
 </div>
@@ -44,6 +61,16 @@ const { href, label, game = false } = Astro.props;
   .media { margin-top:16px; }
   img, iframe { display:block; margin:auto; border:0; max-width:100%; }
   img { max-height:70dvh; }
+  .gallery { width:min(92vw, 1120px); }
+  .gallery .media { display:grid; height:clamp(140px, min(62dvh, 85vw), 800px); grid-template:minmax(0, 1fr) / minmax(0, 1fr); }
+  .gallery img { width:100%; height:100%; min-height:0; object-fit:contain; }
+  .gallery.single .media { height:auto; }
+  .gallery.single img { height:auto; max-height:62dvh; }
+  .controls { display:flex; align-items:center; gap:12px; margin-top:16px; }
+  .caption { flex:1; text-align:center; line-height:1.5; color:var(--mut); }
+  .caption a:not([hidden]) { display:block; }
+  .controls button { min-width:44px; min-height:44px; }
+  .controls button:hover { color:var(--acc); }
   iframe { width:min(512px, 85vw, 65dvh); aspect-ratio:1; height:auto; }
 </style>
 
@@ -51,12 +78,40 @@ const { href, label, game = false } = Astro.props;
   for (const demo of document.querySelectorAll('.project-demo')) {
     const link = demo.querySelector('a')!;
     const dialog = demo.querySelector('dialog')!;
-    const template = demo.querySelector('template')!;
+    const templates = demo.querySelectorAll('template');
+    const status = dialog.querySelector('[role="status"]');
+    const archive = dialog.querySelector<HTMLAnchorElement>('.caption a');
+    const original = dialog.querySelector('a')!;
     const media = demo.querySelector('.media')!;
+    let index = 0;
+    function show(next: number) {
+      index = (next + templates.length) % templates.length;
+      const template = templates[index];
+      media.replaceChildren(template.content.cloneNode(true));
+      if (status && archive) {
+        archive.hidden = !template.dataset.archive;
+        if (template.dataset.archive) archive.href = template.dataset.archive;
+        const count = templates.length > 1 ? `${index + 1} / ${templates.length} · ` : '';
+        status.textContent = count + template.dataset.caption;
+        original.href = media.querySelector('img')!.src;
+      }
+    }
+    if (templates.length > 1) {
+      for (const button of dialog.querySelectorAll<HTMLButtonElement>('[data-step]')) {
+        button.addEventListener('click', () => show(index + Number(button.dataset.step)));
+      }
+      dialog.addEventListener('keydown', event => {
+        if (event.altKey || event.metaKey || event.ctrlKey) return;
+        if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+          event.preventDefault();
+          show(index + (event.key === 'ArrowLeft' ? -1 : 1));
+        }
+      });
+    }
     link.addEventListener('click', (event) => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !dialog.showModal) return;
       event.preventDefault();
-      media.replaceChildren(template.content.cloneNode(true));
+      show(0);
       dialog.showModal();
       media.querySelector('iframe')?.focus();
     });
@@ -64,6 +119,7 @@ const { href, label, game = false } = Astro.props;
       if (event.target === dialog) dialog.close();
     });
     dialog.addEventListener('close', () => media.replaceChildren());
+    if (!templates[0].content.querySelector('iframe')) continue;
     window.addEventListener('message', (event) => {
       if (event.data === 'eyenoid:exit' && event.source === media.querySelector('iframe')?.contentWindow) {
         dialog.close();
