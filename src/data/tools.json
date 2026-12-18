@@ -30,13 +30,13 @@
     "slug": "gamenative-check",
     "guide": "setup and first check",
     "title": "Game Check",
-    "summary": "Check GameNative performance reports from a game’s store page or Raycast. Optionally compare the title with your Steam and GOG libraries.",
+    "summary": "A Raycast extension to check Steam and GOG ownership and GameNative performance reports, including from the active browser page.",
     "stack": [
-      "JavaScript",
-      "Safari",
-      "Raycast"
+      "TypeScript",
+      "Raycast",
+      "GameNative"
     ],
-    "builtWith": "Claude",
+    "builtWith": "Claude and Codex",
     "repo": "theRenard/gamenative-check"
   },
   {

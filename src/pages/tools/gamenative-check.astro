@@ -8,24 +8,23 @@ const repo = `https://github.com/${tool.repo}`;
 
 <ToolGuide
   tool={tool}
-  intro="Will this run on my handheld? And do I already own it? Game Check puts both answers at the top of supported store pages. You can also look up a game by hand."
-  screenshot={{ width: 780, height: 1080, alt: "Enlarge the manual search for For The King in Chrome showing GameNative reports with both libraries unconfigured" }}
+  intro="Will this run on my handheld? And do I already own it? I use Game Check in Raycast to answer both questions from the current store page or by entering a game title."
 >
   <a slot="download" href={`${repo}#readme`}>setup notes (Italian) ↗</a>
 
-  <h2>Try it in Chrome</h2>
-  <p>With Git, Python 3 and Node.js installed, build the Chrome package from source. The script checks the files and permissions before you load the extension.</p>
+  <h2>Try it in Raycast</h2>
+  <p>With Raycast, Git and Node.js 22.22.2 or later installed, run the extension from source.</p>
   <pre><code>{`git clone ${repo}.git
-cd gamenative-check
-python3 scripts/check-package.py --target chrome Game-Check-Chrome.zip`}</code></pre>
-  <p>Extract the ZIP. In Chrome 148 or later, open <code>chrome://extensions</code>, turn on <strong>Developer mode</strong> and choose <strong>Load unpacked</strong>. Select the extracted folder containing <code>manifest.json</code>.</p>
+cd gamenative-check/raycast
+npm ci
+npm run dev`}</code></pre>
+  <p>Open Raycast and search for <strong>Check Current Page</strong>, <strong>Search Games</strong> or <strong>Manage Libraries</strong>.</p>
 
   <h2>Check one game</h2>
-  <p>Open Game Check from the toolbar and choose your device’s chip under <strong>Phone or handheld SoC</strong>. Type <em>For The King</em> in <strong>Game title</strong> and press <strong>Check</strong>. This sends the title to GameNative and filters reports by GPU. You can skip the library settings.</p>
-  <p>In the screenshot, four of six measurements fall in the same 10 FPS range. The 51 FPS estimate comes from that group. Switch chips and check the sample size again. A single report tells you how one setup performed.</p>
-  <p>To try automatic detection, open <a href="https://www.fanatical.com/en/game/for-the-king">For The King on Fanatical</a>, grant the extension access to that site and reload. If it picks up the wrong edition, correct the title in the popup.</p>
+  <p>Choose your handheld's chip under <strong>Device SoC</strong> in Game Check Settings. Open <strong>Search Games</strong>, enter a game title and run the lookup. Game Check sends the title to GameNative and filters reports by GPU. You can skip the library settings.</p>
+  <p>The FPS estimate looks for the 10 FPS interval with the most measurements and displays its average and sample size. A single report tells you how one setup performed.</p>
+  <p>To try automatic detection, open <a href="https://store.steampowered.com/app/620/Portal_2/">Portal 2 on Steam</a> and launch <strong>Check Current Page</strong> with <a href="https://manual.raycast.com/browser-extension">Raycast Companion</a> installed. Game Check reads the game title even when Steam adds a sale headline to the page metadata. You can correct the detected title if needed.</p>
 
   <h2>Check the shelf, too</h2>
-  <p>Import Steam or GOG to see which copy you already own. The lists stay in your browser and need a fresh import after a purchase. Where there’s no Steam app ID, Game Check compares titles, so double-check bundles and special editions.</p>
-  <p>The <a href={`${repo}#readme`}>repository notes</a> cover Safari, Firefox and the separate Raycast extension for macOS. In Raycast, use <strong>Search Games</strong> for a manual lookup or <strong>Check Current Page</strong> with Raycast Companion. Raycast keeps its own library copies.</p>
+  <p>Use <strong>Manage Libraries</strong> to import Steam and GOG. Steam uses the account ID and Web API key configured in settings. GOG supports a public profile, a text file or a pasted list. The imported libraries stay local to Raycast and need a fresh import after a purchase. Where there’s no Steam app ID, Game Check compares titles, so double-check bundles and special editions.</p>
 </ToolGuide>
