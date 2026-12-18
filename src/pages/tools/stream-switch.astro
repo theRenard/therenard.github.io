@@ -1,0 +1,26 @@
+---
+import ToolGuide from '../../layouts/ToolGuide.astro';
+import tools from '../../data/tools.json';
+
+const tool = tools.find(t => t.slug === 'stream-switch')!;
+const repo = `https://github.com/${tool.repo}`;
+---
+
+<ToolGuide
+  tool={tool}
+  intro="Can I watch the series I have open on another streaming service, in Italian? Stream Switch brings that search into Raycast and Safari."
+>
+  <h2>Try it in Raycast</h2>
+  <p>With Raycast, Git and Node.js 22.22.2 or later on macOS, load the extension from source.</p>
+  <pre><code>{`git clone ${repo}.git
+cd stream-switch/raycast
+npm ci
+npm run dev`}</code></pre>
+  <p>Open <strong>Search Streaming Availability</strong> and enter a film or series title. Choose the adaptation if there are several matches. With Raycast Companion enabled in your browser, <strong>Check Streaming for Current Page</strong> can also read the title from the open tab.</p>
+
+  <h2>Find the right catalogue and language</h2>
+  <p>Set <strong>Country</strong> and <strong>Preferred Audio</strong> in the extension preferences. Public JustWatch searches work without an API key. To see reported audio tracks and season availability, add both a TMDB Read Access Token and a Movie of the Night API key. Audio information can be incomplete, so check the language on the streaming service itself.</p>
+
+  <h2>Use it in Safari</h2>
+  <p>The Safari version is a local development extension. The <a href={`${repo}#build-and-install-in-safari-macos`}>repository's installation instructions</a> explain how to build it with Xcode and enable it in Safari.</p>
+</ToolGuide>

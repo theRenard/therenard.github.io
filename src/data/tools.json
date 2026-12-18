@@ -40,6 +40,18 @@
     "repo": "theRenard/gamenative-check"
   },
   {
+    "slug": "stream-switch",
+    "guide": "setup and streaming search",
+    "title": "Stream Switch",
+    "summary": "Find where to stream a film or series from Raycast or Safari, with region-specific providers and reported audio languages when available.",
+    "stack": [
+      "TypeScript",
+      "Raycast",
+      "Safari Web Extensions"
+    ],
+    "repo": "theRenard/stream-switch"
+  },
+  {
     "slug": "bulletml-ts",
     "guide": "guide and demo",
     "title": "bulletml-ts",

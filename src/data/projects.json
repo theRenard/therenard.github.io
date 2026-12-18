@@ -1,5 +1,78 @@
 [
   {
+    "repo": "gamenative-check",
+    "title": "Game Check",
+    "summary": "A Raycast extension to check whether I own a game and how it runs on an Android handheld.",
+    "status": "active",
+    "started": "2026-11-21",
+    "stack": [
+      "TypeScript",
+      "Raycast",
+      "GameNative"
+    ],
+    "url": "https://github.com/theRenard/gamenative-check",
+    "stars": null,
+    "pushedAt": "2026-12-18T23:06:09+01:00",
+    "entries": 2,
+    "lastEntry": "2026-12-18",
+    "intro": "I started with a browser extension for looking at game listings, then moved the whole tool into Raycast. It checks my Steam and GOG libraries and looks up community performance reports for my handheld."
+  },
+  {
+    "repo": "raycast-ai-agent",
+    "title": "AI Agent for Raycast",
+    "summary": "A native Raycast extension that puts Claude, Codex and other Agent Client Protocol agents within reach of a keyboard shortcut, using existing accounts.",
+    "status": "active",
+    "started": "2026-11-16",
+    "stack": [
+      "TypeScript",
+      "React",
+      "Raycast",
+      "ACP"
+    ],
+    "url": "https://github.com/theRenard/raycast-ai-agent",
+    "stars": null,
+    "pushedAt": "2026-12-18T23:07:43+01:00",
+    "entries": 3,
+    "lastEntry": "2026-12-18",
+    "intro": "A small launcher-window experiment that grew into a chat, a text-processing toolbox and a client for persistent agent conversations."
+  },
+  {
+    "repo": "stream-switch",
+    "title": "Stream Switch",
+    "summary": "A small Safari and Raycast utility for finding where to watch films and series, including the language I want to hear.",
+    "status": "active",
+    "started": "2026-11-26",
+    "stack": [
+      "JavaScript",
+      "TypeScript",
+      "Raycast",
+      "Safari Web Extensions"
+    ],
+    "url": "https://github.com/theRenard/stream-switch",
+    "stars": null,
+    "pushedAt": "2026-12-18T23:05:56+01:00",
+    "entries": 2,
+    "lastEntry": "2026-12-18",
+    "intro": "Sometimes finding a film is easy and finding the version I actually want to watch is the whole afternoon's project. Stream Switch brings catalogue searches into the browser and Raycast."
+  },
+  {
+    "repo": "shmup",
+    "title": "Eyenoid",
+    "summary": "A small PICO-8 shoot 'em up: a ship, waves of eyeball-ish aliens, cherries to collect and a boss at the end.",
+    "status": "paused",
+    "started": "2024-05-03",
+    "stack": [
+      "PICO-8",
+      "Lua"
+    ],
+    "url": "https://github.com/theRenard/shmup",
+    "stars": null,
+    "pushedAt": "2026-10-18T22:24:59+02:00",
+    "entries": 4,
+    "lastEntry": "2026-10-18",
+    "intro": "My first game for PICO-8. It started as a plain shmup and grew an energy bar, powerups, a start screen, a game over screen, a web export and a boss that patrols the screen in a rectangle."
+  },
+  {
     "repo": "PICO-8-autotiles",
     "title": "PICO-8 Autotiles",
     "summary": "A small declarative autotiling library for PICO-8: describe a map as a grid of numbers, write rules with neighbour patterns, and get sprites out.",

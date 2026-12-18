@@ -4,7 +4,7 @@ import Layout from '../../layouts/Layout.astro';
 import ArticleBody from '../../components/ArticleBody.astro';
 import Strip from '../../components/Strip.astro';
 import RelatedEntries from '../../components/RelatedEntries.astro';
-import { getChapters, entryUrl, fmtDate, url } from '../../lib/diary';
+import { getChapters, diaryUrl, entryUrl, fmtDate, url } from '../../lib/diary';
 
 export async function getStaticPaths() {
   const projects = await getChapters();
@@ -39,7 +39,7 @@ const commitBase = d.repoUrl && /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+$/.test
       <div class="meta">
         <span class="tag">{d.tags[0] ?? 'note'}</span>
         <time datetime={d.date.toISOString().slice(0, 10)}>{fmtDate(d.date)}</time>
-        <a href={url(`projects/${d.repo}/`)}>{d.repo}</a>
+        <a href={diaryUrl(d.repo)}>{d.repo}</a>
         {d.repoUrl && <a href={d.repoUrl}>repository ↗</a>}
         {commitBase && (from === to ? (
           <a href={commitBase + from}>source commit ↗</a>
@@ -65,10 +65,10 @@ const commitBase = d.repoUrl && /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+$/.test
     </div>
   </div>
 
-  <nav aria-label="Project chapters">
+  <nav aria-label="Chapters">
     <div class="row">
       <div class="col chapter-index mono">
-        <a href={url(`projects/${d.repo}/#chapters`)}>← {d.repo}</a>
+        <a href={`${diaryUrl(d.repo)}#chapters`}>← {d.repo}</a>
         <span>chapter {position} of {total}</span>
       </div>
     </div>

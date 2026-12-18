@@ -1,5 +1,6 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import projectsData from '../data/projects.json';
+import tools from '../data/tools.json';
 
 export type Entry = CollectionEntry<'diary'>;
 export type Writing = Entry | CollectionEntry<'learn'>;
@@ -40,9 +41,17 @@ export async function getChapters() {
   return chapters;
 }
 
-/** Projects, newest first (by start date). */
+export const getToolForRepo = (repo: string) => tools.find(tool => tool.repo.split('/')[1] === repo);
+
+export function diaryUrl(repo: string): string {
+  const tool = getToolForRepo(repo);
+  return url(tool ? `tools/${tool.slug}/` : `projects/${repo}/`);
+}
+
+/** Projects, newest first (by start date). Tools have their own guides. */
 export const getProjects = (): Project[] =>
-  [...projectsData].sort((a, b) => (b.started ?? '').localeCompare(a.started ?? ''));
+  projectsData.filter(project => !getToolForRepo(project.repo))
+    .sort((a, b) => (b.started ?? '').localeCompare(a.started ?? ''));
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 export const fmtDate = (d: Date): string => `${String(d.getUTCDate()).padStart(2, '0')} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;

@@ -1,8 +1,9 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Strip from '../components/Strip.astro';
+import EntryRow from '../components/EntryRow.astro';
 import type tools from '../data/tools.json';
-import { url } from '../lib/diary';
+import { getChapters, url } from '../lib/diary';
 
 interface Props {
   tool: (typeof tools)[number];
@@ -12,6 +13,7 @@ interface Props {
 
 const { tool, intro, screenshot } = Astro.props;
 const image = url(`tools/${tool.slug}.png`);
+const chapters = (await getChapters()).get(tool.repo.split('/')[1]) ?? [];
 ---
 
 <Layout title={tool.title} description={tool.summary}>
@@ -43,6 +45,15 @@ const image = url(`tools/${tool.slug}.png`);
       <div class="prose"><slot /></div>
     </div>
   </div>
+  {chapters.length > 0 && (
+    <>
+      <Strip />
+      <div class="row" id="chapters">
+        <div class="col sechead"><h2>Chapters</h2>{chapters.length > 1 && <span>oldest first</span>}</div>
+      </div>
+      {chapters.map(entry => <EntryRow entry={entry} showRepo={false} />)}
+    </>
+  )}
 </Layout>
 
 <style>
