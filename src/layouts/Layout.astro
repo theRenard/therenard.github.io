@@ -64,23 +64,29 @@ const image = new URL(url('share.jpg'), Astro.site);
   </head>
   <body id="top">
     <a class="skip mono" href="#main">Skip to content</a>
-    <div class="row">
+    <div class="row site-header-row">
       <header
-        class="col"
-        style="padding:12px 32px;min-height:72px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px"
+        class="col site-header"
       >
         <a class="mono" href={section === '' ? '#top' : url()} style="font-size:15px;color:var(--fg);font-weight:500">
           {site.name.toLowerCase()}<span style="color:var(--acc)">/</span>log
         </a>
-        <nav class="mono main-nav" style="display:flex;flex-wrap:wrap;align-items:center;font-size:13px" aria-label="Main">
-          <a class="navlink" href={url('#about')}>about</a>
-          <a class="navlink" href={url('projects/')} aria-current={current('projects')}>projects</a>
-          <a class="navlink" href={url('timeline/')} aria-current={current('timeline')}>timeline</a>
-          <a class="navlink" href={url('tools/')} aria-current={current('tools')}>tools</a>
-          <a class="navlink" href={url('learn/')} aria-current={current('learn')}>learn</a>
-          <a class="navlink" href={url('#entries-section')} aria-current={current('entries')}>entries</a>
-          <a class="navlink" href={url('search/')} aria-current={current('search')}>search</a>
-          <button type="button" class="tg" id="theme-toggle" aria-label="Switch to light mode">
+        <button type="button" class="menu-toggle mono" aria-controls="main-nav" aria-expanded="false" aria-label="Open menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path class="menu-open-icon" d="M3 7h18M3 12h18M3 17h18" />
+            <path class="menu-close-icon" d="m5 5 14 14M19 5 5 19" />
+          </svg>
+        </button>
+        <nav id="main-nav" class="mono main-nav" aria-label="Main">
+          <a class="navlink" href={url('#about')}>about<span class="nav-arrow" aria-hidden="true">→</span></a>
+          <a class="navlink" href={url('projects/')} aria-current={current('projects')}>projects<span class="nav-arrow" aria-hidden="true">→</span></a>
+          <a class="navlink" href={url('timeline/')} aria-current={current('timeline')}>timeline<span class="nav-arrow" aria-hidden="true">→</span></a>
+          <a class="navlink" href={url('tools/')} aria-current={current('tools')}>tools<span class="nav-arrow" aria-hidden="true">→</span></a>
+          <a class="navlink" href={url('learn/')} aria-current={current('learn')}>learn<span class="nav-arrow" aria-hidden="true">→</span></a>
+          <a class="navlink" href={url('#entries-section')} aria-current={current('entries')}>entries<span class="nav-arrow" aria-hidden="true">→</span></a>
+          <a class="navlink" href={url('search/')} aria-current={current('search')}>search<span class="nav-arrow" aria-hidden="true">→</span></a>
+        </nav>
+        <button type="button" class="tg" id="theme-toggle" aria-label="Switch to light mode">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
               <g class="sun">
                 <circle cx="12" cy="12" r="4" />
@@ -88,8 +94,7 @@ const image = new URL(url('share.jpg'), Astro.site);
               </g>
               <path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z" />
             </svg>
-          </button>
-        </nav>
+        </button>
         <span class="pl l" aria-hidden="true">+</span><span class="pl r" aria-hidden="true">+</span>
       </header>
     </div>
@@ -141,6 +146,35 @@ const image = new URL(url('share.jpg'), Astro.site);
         updateLocation();
         window.addEventListener('hashchange', updateLocation);
         window.addEventListener('pageshow', updateLocation);
+        const header = document.querySelector('.site-header');
+        const menu = document.querySelector('.menu-toggle');
+        const navigation = document.getElementById('main-nav');
+        const mobile = matchMedia('(max-width: 700px)');
+        function setMenu(open) {
+          menu.setAttribute('aria-expanded', String(open));
+          menu.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+          header.toggleAttribute('data-menu-open', open);
+        }
+        header.setAttribute('data-menu-ready', '');
+        menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));
+        navigation.addEventListener('click', event => {
+          const link = event.target.closest('a');
+          if (mobile.matches && link) {
+            setMenu(false);
+            if (link.pathname === location.pathname) menu.focus();
+          }
+        });
+        document.addEventListener('pointerdown', event => {
+          if (mobile.matches && header.hasAttribute('data-menu-open') && !header.contains(event.target)) setMenu(false);
+        });
+        document.addEventListener('keydown', event => {
+          if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+            setMenu(false);
+            menu.focus();
+          }
+        });
+        mobile.addEventListener('change', () => setMenu(false));
+        window.addEventListener('pageshow', () => setMenu(false));
         var btn = document.getElementById('theme-toggle');
         if (!btn) return;
         var root = document.documentElement;
