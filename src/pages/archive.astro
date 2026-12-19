@@ -55,10 +55,7 @@ const groups = groupByYear(await getWriting());
 <style>
   .dt { padding: 28px 32px; }
   .bd { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 6px 20px; padding: 24px 32px; }
-  @media (max-width: 700px) {
-    .entry { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; padding: 24px 32px; overflow-wrap: anywhere; }
-    .dt { padding: 0; border: 0; }
-    .bd { grid-column: 1 / -1; padding: 0; }
-    .go { grid-area: 1 / 2; padding: 0; }
+  @media (max-width:820px) {
+    .dt, .bd { padding:0; }
   }
 </style>

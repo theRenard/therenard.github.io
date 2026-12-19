@@ -35,7 +35,7 @@ const commitBase = d.repoUrl && /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+$/.test
   </div>
 
   <div class="row">
-    <article class="col" style="padding:80px 32px 72px;display:flex;flex-direction:column;gap:28px">
+    <article class="col article-heading" style="padding:var(--article-heading-padding,80px 32px 72px);display:flex;flex-direction:column;gap:28px">
       <div class="meta">
         <span class="tag">{d.tags[0] ?? 'note'}</span>
         <time datetime={d.date.toISOString().slice(0, 10)}>{fmtDate(d.date)}</time>
@@ -50,7 +50,7 @@ const commitBase = d.repoUrl && /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+$/.test
           </>
         ))}
       </div>
-      <h1 style="margin:0;font-size:56px;line-height:1.06;font-weight:600;letter-spacing:-0.035em;max-width:820px;text-wrap:balance">{d.title}</h1>
+      <h1 style="margin:0;font-size:clamp(36px,7vw,56px);line-height:1.06;font-weight:600;letter-spacing:-0.035em;max-width:820px;text-wrap:balance">{d.title}</h1>
       {d.summary && <p style="margin:0;font-size:21px;line-height:1.55;color:var(--mut);max-width:680px;text-wrap:pretty">{d.summary}</p>}
       <span class="pl l" aria-hidden="true">+</span><span class="pl r" aria-hidden="true">+</span>
     </article>
@@ -59,7 +59,7 @@ const commitBase = d.repoUrl && /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+$/.test
   <Strip />
 
   <div class="row">
-    <div class="col" style="padding:56px 32px 64px">
+    <div class="col article-content" style="padding:var(--article-content-padding,56px 32px 64px)">
       <ArticleBody headings={headings}><Content /></ArticleBody>
       <span class="pl l" aria-hidden="true">+</span><span class="pl r" aria-hidden="true">+</span>
     </div>

@@ -8,20 +8,41 @@ const { eyebrow, title, lead, ascii, shape, info, caption = '', label } = Astro.
 
 <div class="row">
   <section
-    class="col hero"
-    style="padding:96px 32px 88px;display:flex;flex-direction:column;gap:20px;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:64px 64px;background-position:-1px -1px"
+    class="col hero section-hero"
+    style="padding:var(--page-hero-padding, 96px 32px 88px);display:flex;flex-direction:column;gap:20px;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:64px 64px;background-position:-1px -1px"
   >
     <canvas id="hero-glow" aria-hidden="true"></canvas>
-    {ascii ? <AsciiArt kind={ascii} caption={caption} /> : shape ? <ShapeHero kind={shape} /> : null}
     <div class="hud" style="top:36px;bottom:36px" aria-hidden="true">
       <i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i>
       <span class="t"><b>●</b> ART // {label}</span>
       <span class="u">{info ?? (ascii ? "60x26 · ASCII" : "")}</span>
     </div>
     <span class="rise mono" style="animation-delay:0s;font-size:13px;color:var(--acc)">{eyebrow}</span>
-    <h1 class="rise" style="animation-delay:.06s;margin:0;font-size:56px;line-height:1.06;font-weight:600;letter-spacing:-0.035em">{title}</h1>
+    <h1 class="rise" style="animation-delay:.06s;margin:0;font-size:clamp(40px,7vw,56px);line-height:1.06;font-weight:600;letter-spacing:-0.035em">{title}</h1>
     {lead && <p class="rise" style="animation-delay:.12s;margin:0;max-width:440px;font-size:18px;line-height:1.7;color:var(--mut);text-wrap:pretty">{lead}</p>}
+    {ascii ? <AsciiArt kind={ascii} caption={caption} /> : shape ? <ShapeHero kind={shape} /> : null}
+    {(ascii || shape) && <div class="mobile-art-label mono" aria-hidden="true"><span>ART // {label}</span><span>{info ?? '60 × 26 · ASCII'}</span></div>}
     <span class="pl l" aria-hidden="true">+</span><span class="pl r" aria-hidden="true">+</span>
   </section>
 </div>
 <script is:inline src={url('hero.js')}></script>
+
+<style>
+  .mobile-art-label { display:none; }
+  @media (max-width:820px) {
+    .section-hero { --page-hero-padding:64px 32px 56px; }
+    #hero-glow { opacity:.4; }
+    .section-hero :global(.shapewrap), .section-hero :global(.asciiwrap) {
+      display:flex; position:relative; inset:auto; align-self:center;
+      width:100%; max-width:440px; min-width:0; z-index:2;
+      margin-top:12px;
+    }
+    .section-hero :global(#shape) { width:100%; height:auto; max-width:440px; }
+    .section-hero :global(.ascii) { font-size:clamp(6px,2.05vw,8.4px); line-height:1; }
+    .section-hero :global(.cap) { text-align:center; font-size:11px; }
+    .mobile-art-label { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; border-top:1px solid var(--line); padding-top:12px; color:var(--mut); font-size:11px; }
+  }
+  @media (max-width:400px) {
+    .section-hero { --page-hero-padding:56px 24px 48px; }
+  }
+</style>
